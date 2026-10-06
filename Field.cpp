@@ -1,7 +1,9 @@
+#include <exception>
+
+
 class Tile {
 private:
     int ap_cost_;
-
     Robot *standing_robot_;
 
 public:
@@ -32,8 +34,8 @@ public:
         if (height < 5 || width < 5) {
             throw std::range_error("Minimal size of field: 5x5");
         }
-        if (height > 10 || width > 10) {
-            throw std::range_error("Maximal size of field: 10x10");
+        if (height > 20 || width > 20) {
+            throw std::range_error("Maximal size of field: 20x20");
         }
 
         height_ = height;
