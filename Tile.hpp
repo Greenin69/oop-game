@@ -11,10 +11,10 @@ private:
 public:
     Tile(int ap_cost = 1);
 
-    int getAPCost(); 
-    void setAPCost(int ap_cost); 
+    int getAPCost();
+    void setAPCost(int ap_cost);
 
-    Robot * getStandingRobot(); 
-    void setStandingRobot(Robot *robot); 
+    Robot * getStandingRobot();
+    void setStandingRobot(Robot *robot);
 }
 #endif
