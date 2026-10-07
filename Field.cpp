@@ -1,4 +1,6 @@
 #include <exception>
+#include <unordered_map>
+
 
 struct Position {
     int x;
@@ -21,11 +23,15 @@ public:
         return ap_cost_;
     }
 
+    void setAPCost(int ap_cost) {
+        ap_cost_ = ap_cost;
+    }
+
     Robot * getStandingRobot() {
         return standing_robot_;
     }
 
-    Robot * setStandingRobot(Robot *robot) {
+    void setStandingRobot(Robot *robot) {
         standing_robot_ = robot;
     }
 
