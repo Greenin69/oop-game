@@ -6,6 +6,13 @@
 #include "Tile.hpp"
 #include "Robot.hpp"
 
+
+struct Position {
+    int x;
+    int y;
+};
+
+
 class Field {
 private:
     int height_;

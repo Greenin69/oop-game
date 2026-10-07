@@ -2,11 +2,6 @@
 
 #include "Field.hpp"
 
-struct Position {
-    int x;
-    int y;
-};
-
 
 Field::Field(int height, int width): height_(height), width_(width)
 {
