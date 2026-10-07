@@ -1,5 +1,13 @@
+enum class Affiliation {
+    player;
+    enemy;
+    ally;
+};
+
 class Robot {
 private:
+    Affiliation affiliation;
+
     int max_hp_;
     int cur_hp_;
 
