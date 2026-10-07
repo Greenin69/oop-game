@@ -14,10 +14,8 @@ private:
     Robot *standing_robot_;
 
 public:
-    Tile(int ap_cost = 1) {
-        ap_cost_ = ap_cost;
-        standing_robot_ = nullptr;
-    }
+    Tile(int ap_cost = 1): ap_cost_(ap_cost), standing_robot_(nullptr)
+    { }
 
     int getAPCost() {
         return ap_cost_;
@@ -48,16 +46,14 @@ private:
     std::unordered_map<Robot*, Position> robots_on_field_;
 
 public:
-    Field(int height, int width) {
-        if (height < 5 || width < 5) {
+    Field(int height, int width): height_(height), width_(width)
+    {
+        if (height_ < 5 || width_ < 5) {
             throw std::range_error("Minimal size of field: 5x5");
         }
-        if (height > 20 || width > 20) {
+        if (height_ > 20 || width_ > 20) {
             throw std::range_error("Maximal size of field: 20x20");
         }
-
-        height_ = height;
-        width_ = width;
 
         field_ = new Tile*[height_];
         for (int i = 0; i < height_; i++) {
