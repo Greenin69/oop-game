@@ -1,51 +1,44 @@
 #include <termios.h>
 #include <unistd.h>
 
-class IOCore {
-private:
-    InputSys *input;
-    OutputSys *output;
+#include "IOCore.hpp"
 
-    termios_p input_og_settings;
-    termios_p output_og_settings;
-
-public:
-    IOCore();
-    ~IOCore();
-
-private:
-    void saveOriginalSettings();
-    void restoreOriginalSettings();
-    void setGameSettings();
-}
 
 IOCore::IOCore() {
     saveOriginalSettings();
     setGameSettings();
 
-    input = new InputSys;
-    output = new OutputSys;
+    input_ = new InputSys;
+    output_ = new OutputSys;
 }
 
 IOCore::~IOCore() {
     restoreOriginalSettings();
 
-    delete input_og_settings;
-    delete output_og_settings;
+    delete input_og_settings_;
+    delete output_og_settings_;
 
-    delete input;
-    delete output;
+    delete input_;
+    delete output_;
 }
 
 
-IOCore::saveOriginalSettings() {
-    input_og_settings = new termios;
-    output_og_settings = new termios;
-    tcgetattr(STDIN_FILENO, input_og_settings);
-    tcgetattr(STDOUT_FILENO, output_og_settings);
+void IOCore::saveOriginalSettings() {
+    input_og_settings_ = new termios;
+    output_og_settings_ = new termios;
+    tcgetattr(STDIN_FILENO, input_og_settings_);
+    tcgetattr(STDOUT_FILENO, output_og_settings_);
 }
 
-IOCore::restoreOriginalSettings() {
-    tcsetattr(STDIN_FILENO, input_og_settings);
-    tcsetattr(STDOUT_FILENO, output_og_settings);
+void IOCore::restoreOriginalSettings() {
+    tcsetattr(STDIN_FILENO, TCSANOW, input_og_settings_);
+    tcsetattr(STDOUT_FILENO, TCSANOW, output_og_settings_);
+}
+
+void IOCore::setGameSettings() {
+    termios game_settings = *input_og_settings_;
+    game_settings.c_lflag &= ~ICANON;
+    game_settings.c_lflag &= ~ECHO;
+
+    tcsetattr(STDIN_FILENO, TCSANOW, &game_settings);
 }

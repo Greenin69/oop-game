@@ -6,8 +6,8 @@
 #define TC_SAVEPOS "\033[s"
 #define TC_RESTOREPOS "\033[u"
 
-#define TC_SHOW "\033[?25h"
-#define TC_HIDE "\033[?25l"
+#define TC_SHOWC "\033[?25h"
+#define TC_HIDEC "\033[?25l"
 
 #define TC_NEXTLN "\033[E"
 #define TC_PREVLN "\033[F"
@@ -19,15 +19,15 @@
 
 // color manipulations
 
-#define TCC_RESET "\033[0m"
+#define TC_CRESET "\033[0m"
 
-#define TCC_RED_BG "\033[41m"
-#define TCC_GREEN_BG "\033[42m"
-#define TCC_BLUE_BG "\033[44m"
+#define TC_RED_BG "\033[41m"
+#define TC_GREEN_BG "\033[42m"
+#define TC_BLUE_BG "\033[44m"
 
-#define TCC_RED_FG "\033[31m"
-#define TCC_GREEN_FG "\033[32m"
-#define TCC_BLUE_FG "\033[34m"
+#define TC_RED_FG "\033[31m"
+#define TC_GREEN_FG "\033[32m"
+#define TC_BLUE_FG "\033[34m"
 
 
 #endif
