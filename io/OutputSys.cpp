@@ -28,10 +28,7 @@ void OutputSys::drawFieldNormal() {
         for (int x = 0; x < field_width_; x++) {
             Tile *tile = field_->getTile(x, y);
 
-            char frame = ' ';
-            if (field_cursor_->getPosition() == Position{x, y}) {
-                frame = '[';
-            }
+            char frame = getFrameChar();
 
             char content = tile->getAPCost() ? '.' : '@';
 
@@ -58,9 +55,36 @@ void OutputSys::drawFieldMovement(std::unordered_set<Tile*> *highlighted_tiles) 
 
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {
-            Tile *tile = getTile(x, y);
+            Tile *tile = field_->getTile(x, y);
+
+            char frame = getFrameChar();
+
+            char content = tile->getAPCost() ? '.' : '@';
+            if (content == '@') {
+                drawTile(content, frame, TC_DEFAULT_FG, TC_DEFAULT_BG);
+                continue;
+            }
+
+            std::string bg_color = TC_DEFAULT_BG;
+            if (highlighted_tiles->contains(tile)) {
+                 bg_color = TC_BLUE_BG;
+            }
+
+            Robot *tile_robot = tile->getStandingRobot();
+            if (tile_robot) {
+                content = 'R';
+                bg_color = TC_DEFAULT_BG;
+                switch (tile_robot->getAffiliation()) {
+                    case player: fg_color = TC_BLUE_FG; break;
+                    case enemy: fg_color = TC_RED_FG; break;
+                    case ally: fg_color = TC_GREEN_FG; break;
+                }
+            }
+            drawTile(content, frame, fg_color, bg_color);
         }
+        moveCursorDown();
     }
+    restoreCursorPosition();
 }
 
 void OutputSys::drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles) {
@@ -69,8 +93,29 @@ void OutputSys::drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles) {
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {
             Tile *tile = getTile(x, y);
+
+            char frame = getFrameChar();
+            char content = tile->getAPCost() ? '.' : '@';
+
+            std::string bg_color = TC_DEFAULT_BG;
+            if (highlighted_tiles->contains(tile)) {
+                bg_color = TC_RED_BG;
+            }
+
+            Robot *tile_robot = tile->getStandingRobot();
+            if (tile_robot) {
+                content = 'R';
+                switch (tile_robot->getAffiliation()) {
+                    case player: fg_color = TC_BLUE_FG; break;
+                    case enemy: fg_color = TC_RED_FG; break;
+                    case ally: fg_color = TC_GREEN_FG; break;
+                }
+            }
+            drawTile(content, frame, fg_color, bg_color);
         }
+        moveCursorDown();
     }
+    restoreCursorPosition();
 }
 
 void OutputSys::drawTile(char content = '.', char o_frame = ' ',
@@ -81,6 +126,12 @@ void OutputSys::drawTile(char content = '.', char o_frame = ' ',
               << c_frame << TC_DEFAULT_BG;
 }
 
+void OutputSys::getFrameChar() {
+    if (field_cursor_->getPosition() == Position{x, y}) {
+        return '[';
+    }
+    return ' ';
+}
 
 void OutputSys::hideCursor() {
     std::cout << TC_HIDEC;

@@ -33,6 +33,10 @@ public:
     void drawFieldAttack(std::unordered_set<Tile*> highlighted_tiles);
 
 private:
+    void OutputSys::drawTile(char content, char o_frame,
+        std::string fg_color, std::string bg_color)
+    void getFrameChar();
+
     void hideCursor();
     void showCursor();
 
