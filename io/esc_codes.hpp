@@ -24,10 +24,12 @@
 #define TC_RED_BG "\033[41m"
 #define TC_GREEN_BG "\033[42m"
 #define TC_BLUE_BG "\033[44m"
+#define TC_DEFAULT_BG "\033[49m"
 
 #define TC_RED_FG "\033[31m"
 #define TC_GREEN_FG "\033[32m"
 #define TC_BLUE_FG "\033[34m"
+#define TC_DEFAULT_FG "\033[39m"
 
 
 #endif
