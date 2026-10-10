@@ -1,0 +1,44 @@
+#include <termios.h>
+#include <unistd.h>
+
+#include "IOCore.hpp"
+
+
+IOCore::IOCore() {
+    saveOriginalSettings();
+    setGameSettings();
+
+    input_ = new InputSys;
+    output_ = new OutputSys;
+}
+
+IOCore::~IOCore() {
+    restoreOriginalSettings();
+
+    delete input_og_settings_;
+    delete output_og_settings_;
+
+    delete input_;
+    delete output_;
+}
+
+
+void IOCore::saveOriginalSettings() {
+    input_og_settings_ = new termios;
+    output_og_settings_ = new termios;
+    tcgetattr(STDIN_FILENO, input_og_settings_);
+    tcgetattr(STDOUT_FILENO, output_og_settings_);
+}
+
+void IOCore::restoreOriginalSettings() {
+    tcsetattr(STDIN_FILENO, TCSANOW, input_og_settings_);
+    tcsetattr(STDOUT_FILENO, TCSANOW, output_og_settings_);
+}
+
+void IOCore::setGameSettings() {
+    termios game_settings = *input_og_settings_;
+    game_settings.c_lflag &= ~ICANON;
+    game_settings.c_lflag &= ~ECHO;
+
+    tcsetattr(STDIN_FILENO, TCSANOW, &game_settings);
+}
