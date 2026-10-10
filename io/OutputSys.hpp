@@ -21,9 +21,6 @@ private:
 
     Cursor *field_cursor_;
 
-    int line_;
-    int column_;
-
 public:
     OutputSys(Field *field, Cursor *cursor);
     ~OutputSys();
