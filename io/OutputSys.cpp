@@ -65,6 +65,7 @@ void OutputSys::drawFieldMovement(std::unordered_set<Tile*> *highlighted_tiles) 
                 continue;
             }
 
+            std::string fg_color = TC_DEFAULT_FG;
             std::string bg_color = TC_DEFAULT_BG;
             if (highlighted_tiles->contains(tile)) {
                  bg_color = TC_BLUE_BG;
@@ -73,11 +74,18 @@ void OutputSys::drawFieldMovement(std::unordered_set<Tile*> *highlighted_tiles) 
             Robot *tile_robot = tile->getStandingRobot();
             if (tile_robot) {
                 content = 'R';
-                bg_color = TC_DEFAULT_BG;
                 switch (tile_robot->getAffiliation()) {
-                    case player: fg_color = TC_BLUE_FG; break;
-                    case enemy: fg_color = TC_RED_FG; break;
-                    case ally: fg_color = TC_GREEN_FG; break;
+                    case player:
+		        fg_color = TC_BLUE_FG;
+			break;
+                    case enemy:
+		        fg_color = TC_RED_FG;
+		        bg_color = TC_DEFAULT_BG;
+			break;
+                    case ally:
+			fg_color = TC_GREEN_FG;
+		        bg_color = TC_DEFAULT_BG;
+			break;
                 }
             }
             drawTile(content, frame, fg_color, bg_color);
