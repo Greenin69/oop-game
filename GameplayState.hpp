@@ -1,3 +1,6 @@
+#ifndef GAMEPLAYSTATE_HOG
+#define GAMEPLAYSTATE_HOG
+
 #include <memory>
 
 class GameCycle;  // contains Field and Cursor
@@ -5,10 +8,10 @@ class GameCycle;  // contains Field and Cursor
 
 class GameplayState {
 protected:
-    GameCycle &context_;
+    GameCycle *context_;
 
 public:
-    GameplayState(GameCycle &gc): context_(gc) {}
+    GameplayState(GameCycle *context): context_(context) {}
     virtual ~GameplayState() = default;
 
     virtual void onEnter() {}
@@ -26,14 +29,14 @@ public:
     void draw() override;
 }
 
-
+/*
 class MoveState: public GameplayState {
 private:
     Robot *selected_robot_;
-    // available_tiles
+    std::unordered_set<Tile*> *available_tiles_;
 
 public:
-    MoveState(GameCycle &gc, Robot *robot);
+    MoveState(GameCycle *context, Robot *robot);
 
     void onEnter() override;
     void onExit() override;
@@ -45,7 +48,7 @@ public:
 class AttackState: public GameplayState {
 private:
     Robot *selected_robot_;
-    // tiles available for attack
+    std::unordered_set<Tile*> available_tiles_;
 
 public:
     AttackState(GameCycle &gc, Robot *robot);
@@ -55,3 +58,5 @@ public:
     void handleInput(Key key) override;
     void draw() override;
 }
+*/
+#endif

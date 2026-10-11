@@ -28,6 +28,8 @@ private:
 public:
     Robot();
 
+    Affiliation getAffiliation();
+
     bool isDead();
 
     void recieveDamage(int income_damage);
@@ -36,6 +38,6 @@ public:
 
 private:
     void checkParametrs();
-}
+};
 
 #endif

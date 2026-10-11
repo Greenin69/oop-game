@@ -13,7 +13,7 @@ private:
     termios *output_og_settings_;
 
 public:
-    IOCore();
+    IOCore(Field *filed, Cursor *cursor);
     ~IOCore();
 
 private:

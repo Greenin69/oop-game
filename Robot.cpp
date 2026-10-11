@@ -4,6 +4,10 @@
 Robot::Robot() {
 }
 
+Affiliation Robot::getAffiliation() {
+    return affiliation;
+}
+
 bool Robot::isDead() {
     return !cur_hp_;
 }

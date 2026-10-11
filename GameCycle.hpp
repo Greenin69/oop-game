@@ -1,18 +1,30 @@
+#ifndef GAMECYCLE_HOG
+#define GAMECYCLE_HOG
+
 #include <memory>
 
+#include "Field.hpp"
+#include "Cursor.hpp"
+#include "io/IOCore.hpp"
 
 class GameCycle {
 private:
-    Field *field_;
-    Cursor *cursor_;
-
     std::unique_ptr<GameplayState> current_state_;
 
 public:
+    Field *field_;
+    Cursor *cursor_;
+    IOCore *io_;
+
     GameCycle();
     ~GameCycle();
 
-    void run();
     void changeState(std::unique_ptr<GameplayState> new_state);
-    void handleInput();
-}
+    Key readKey();
+
+    void run();
+    void endTurn();
+
+    bool checkEndTurn();
+};
+#endif

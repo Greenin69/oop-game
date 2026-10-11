@@ -4,12 +4,12 @@
 #include "IOCore.hpp"
 
 
-IOCore::IOCore() {
+IOCore::IOCore(Field *field, Cursor *cursor) {
     saveOriginalSettings();
     setGameSettings();
 
     input_ = new InputSys;
-    output_ = new OutputSys;
+    output_ = new OutputSys(field, cursor);
 }
 
 IOCore::~IOCore() {
