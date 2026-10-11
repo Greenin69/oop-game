@@ -1,7 +1,7 @@
 #include "Cursor.hpp"
 
 
-Cursor::Cursor(int field_width, int field_height, int x = 0, int y = 0):
+Cursor::Cursor(int field_width, int field_height, int x, int y):
     field_width_(field_width), field_height_(field_height), x_(x), y_(y)
 {
     if (x_ < 0) x_ = 0;
@@ -26,16 +26,16 @@ void Cursor::setPosition(Position pos) {
 
 void Cursor::moveCursor(Direction dir) {
     switch (dir) {
-        case up:
+        case Direction::up:
             if (y_ - 1 >= 0) y_ -= 1;
             break;
-        case down:
+        case Direction::down:
             if (y_ + 1 < field_height_) y_ += 1;
             break;
-        case left:
+        case Direction::left:
             if (x_ - 1 >= 0) x_ -= 1;
             break;
-        case right:
+        case Direction::right:
             if (x_ + 1 < field_width_) x_ += 1;
             break;
     }

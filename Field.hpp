@@ -10,6 +10,10 @@
 struct Position {
     int x;
     int y;
+
+    bool operator== (Position &other) {
+        return x == other.x && y == other.y;
+    }
 };
 
 
@@ -26,6 +30,9 @@ public:
     Field(int height, int width);
     ~Field();
 
+    int getHeight();
+    int getWidth();
+
     Tile * getTile(Position pos);
     Tile * getTile(int x, int y);
 
@@ -33,6 +40,6 @@ public:
     void moveRobot(Robot *robot, Position to);
     void spawnRobot(Robot *robot, Position pos);
     void removeRobot(Robot *robot);
-}
+};
 
 #endif

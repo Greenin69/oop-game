@@ -1,6 +1,6 @@
 #include "Tile.hpp"
 
-Tile::Tile(int ap_cost = 1): ap_cost_(ap_cost), standing_robot_(nullptr) {}
+Tile::Tile(int ap_cost): ap_cost_(ap_cost), standing_robot_(nullptr) {}
 
 int Tile::getAPCost() {
     return ap_cost_;

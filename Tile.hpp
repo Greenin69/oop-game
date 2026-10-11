@@ -16,5 +16,5 @@ public:
 
     Robot * getStandingRobot();
     void setStandingRobot(Robot *robot);
-}
+};
 #endif

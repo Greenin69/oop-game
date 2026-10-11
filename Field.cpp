@@ -1,10 +1,9 @@
-#include <exception>
+#include <stdexcept>
 
 #include "Field.hpp"
 
 
-Field::Field(int height, int width): height_(height), width_(width)
-{
+Field::Field(int height, int width): height_(height), width_(width) {
     if (height_ < 5 || width_ < 5) {
         throw std::range_error("Minimal size of field: 5x5");
     }
@@ -24,6 +23,16 @@ Field::~Field() {
         delete[] field_[i];
     }
     delete[] field_;
+}
+
+
+int Field::getHeight() {
+    return height_;
+}
+
+
+int Field::getWidth() {
+    return width_;
 }
 
 

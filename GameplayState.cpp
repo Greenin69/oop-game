@@ -30,21 +30,21 @@ void NormalState::handleInput(Key key) {
 
 
 void NormalState::draw() {
-    drawFieldNormal();
+    context_->io_->output_->drawFieldNormal();
 }
 
 
 // Move State
 
-//MoveState::MoveState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
-/*
+MoveState::MoveState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
+
 void onEnter() {
-    available_tiles_ = new std::unordered_set<Tile*>;
-    findMoveTiles(available_tiles_, context_->field_->getRobotPosition());
+//    available_tiles_ = new std::unordered_set<Tile*>;
+//    findMoveTiles(available_tiles_, context_->field_->getRobotPosition());
 }
 
 void onExit() {
-    delete available_tiles_;
+//    delete available_tiles_;
 }
-*/
+
 

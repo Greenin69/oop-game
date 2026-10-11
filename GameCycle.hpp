@@ -3,6 +3,7 @@
 
 #include <memory>
 
+#include "GameplayState.hpp"
 #include "Field.hpp"
 #include "Cursor.hpp"
 #include "io/IOCore.hpp"
@@ -16,7 +17,7 @@ public:
     Cursor *cursor_;
     IOCore *io_;
 
-    GameCycle();
+    GameCycle(Field *field, Cursor *cursor);
     ~GameCycle();
 
     void changeState(std::unique_ptr<GameplayState> new_state);

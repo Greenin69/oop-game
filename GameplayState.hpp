@@ -3,6 +3,8 @@
 
 #include <memory>
 
+#include "io/IOCore.hpp"
+
 class GameCycle;  // contains Field and Cursor
 
 
@@ -18,7 +20,7 @@ public:
     virtual void onExit() {}
     virtual void handleInput(Key key) = 0;
     virtual void draw() = 0;
-}
+};
 
 
 class NormalState: public GameplayState {
@@ -27,9 +29,9 @@ public:
 
     void handleInput(Key key) override;
     void draw() override;
-}
+};
 
-/*
+
 class MoveState: public GameplayState {
 private:
     Robot *selected_robot_;
@@ -42,9 +44,9 @@ public:
     void onExit() override;
     void handleInput(Key key) override;
     void draw() override;
-}
+};
 
-
+/*
 class AttackState: public GameplayState {
 private:
     Robot *selected_robot_;
@@ -57,6 +59,6 @@ public:
     void onExit() override;
     void handleInput(Key key) override;
     void draw() override;
-}
+};
 */
 #endif

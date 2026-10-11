@@ -1,3 +1,5 @@
+#include <iostream>
+
 #include "OutputSys.hpp"
 #include "esc_codes.hpp"
 
@@ -26,7 +28,7 @@ void OutputSys::drawFieldNormal() {
         for (int x = 0; x < field_width_; x++) {
             Tile *tile = field_->getTile(x, y);
 
-            char frame = getFrameChar();
+            char frame = getFrameChar(Position{x, y});
 
             char content = tile->getAPCost() ? '.' : '@';
 
@@ -35,15 +37,15 @@ void OutputSys::drawFieldNormal() {
             if (tile_robot) {
                 content = 'R';
                 switch (tile_robot->getAffiliation()) {
-                    case player: fg_color = TC_BLUE_FG; break;
-                    case enemy: fg_color = TC_RED_FG; break;
-                    case ally: fg_color = TC_GREEN_FG; break;
+                    case Affiliation::player: fg_color = TC_BLUE_FG; break;
+                    case Affiliation::enemy: fg_color = TC_RED_FG; break;
+                    case Affiliation::ally: fg_color = TC_GREEN_FG; break;
                 }
             }
 
             drawTile(content, frame, fg_color, TC_DEFAULT_BG);
         }
-        moveCursorDown();
+        moveCursorDown(1);
     }
     restoreCursorPosition();
 }
@@ -55,7 +57,7 @@ void OutputSys::drawFieldMovement(std::unordered_set<Tile*> *highlighted_tiles) 
         for (int x = 0; x < field_width_; x++) {
             Tile *tile = field_->getTile(x, y);
 
-            char frame = getFrameChar();
+            char frame = getFrameChar(Position{x, y});
             char content = tile->getAPCost() ? '.' : '@';
             if (content == '@') {
                 drawTile(content, frame, TC_DEFAULT_FG, TC_DEFAULT_BG);
@@ -75,14 +77,14 @@ void OutputSys::drawFieldMovement(std::unordered_set<Tile*> *highlighted_tiles) 
             if (tile_robot) {
                 content = 'R';
                 switch (tile_robot->getAffiliation()) {
-                    case player:
+                    case Affiliation::player:
                         fg_color = selected_tile ? TC_DEFAULT_FG : TC_BLUE_FG;
                         break;
-                    case enemy:
+                    case Affiliation::enemy:
                         bg_color = TC_DEFAULT_BG;
                         fg_color = TC_RED_FG;
                         break;
-                    case ally:
+                    case Affiliation::ally:
                         bg_color = TC_DEFAULT_BG;
                         fg_color = TC_GREEN_FG;
                         break;
@@ -90,7 +92,7 @@ void OutputSys::drawFieldMovement(std::unordered_set<Tile*> *highlighted_tiles) 
             }
             drawTile(content, frame, fg_color, bg_color);
         }
-        moveCursorDown();
+        moveCursorDown(1);
     }
     restoreCursorPosition();
 }
@@ -100,9 +102,9 @@ void OutputSys::drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles) {
 
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {
-            Tile *tile = getTile(x, y);
+            Tile *tile = field_->getTile(x, y);
 
-            char frame = getFrameChar();
+            char frame = getFrameChar(Position{x, y});
             char content = tile->getAPCost() ? '.' : '@';
 
             std::string fg_color = TC_DEFAULT_FG;
@@ -118,13 +120,13 @@ void OutputSys::drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles) {
             if (tile_robot) {
                 content = 'R';
                 switch (tile_robot->getAffiliation()) {
-                    case player:
+                    case Affiliation::player:
                         fg_color = TC_BLUE_FG;
                         break;
-                    case enemy:
+                    case Affiliation::enemy:
                         fg_color = selected_tile ? TC_DEFAULT_FG : TC_RED_FG;
                         break;
-                    case ally:
+                    case Affiliation::ally:
                         bg_color = selected_tile ? TC_GREEN_BG : TC_DEFAULT_BG;
                         fg_color = selected_tile ? TC_DEFAULT_FG : TC_GREEN_FG;
                         break;
@@ -132,7 +134,7 @@ void OutputSys::drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles) {
             }
             drawTile(content, frame, fg_color, bg_color);
         }
-        moveCursorDown();
+        moveCursorDown(1);
     }
     restoreCursorPosition();
 }
@@ -145,8 +147,8 @@ void OutputSys::drawTile(char content = '.', char o_frame = ' ',
               << c_frame << TC_DEFAULT_BG;
 }
 
-void OutputSys::getFrameChar() {
-    if (field_cursor_->getPosition() == Position{x, y}) {
+char OutputSys::getFrameChar(Position pos) {
+    if (field_cursor_->getPosition() == pos) {
         return '[';
     }
     return ' ';
@@ -160,13 +162,13 @@ void OutputSys::showCursor() {
     std::cout << TC_SHOWC;
 }
 
-void OutputSys::moveCursorUp(int n = 1) {
+void OutputSys::moveCursorUp(int n) {
     for (int i = 0; i < n; i++) {
         std::cout << TC_PREVLN;
     }
 }
 
-void OutputSys::moveCursorDown(int n = 1) {
+void OutputSys::moveCursorDown(int n) {
     for (int i = 0; i < n; i++) {
         std::cout << TC_NEXTLN;
     }

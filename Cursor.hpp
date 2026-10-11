@@ -1,11 +1,13 @@
 #ifndef CURSOR_HOG
 #define CURSOR_HOG
 
+#include "Field.hpp"
+
 enum class Direction {
-    up;
-    down;
-    left;
-    right;
+    up,
+    down,
+    left,
+    right,
 };
 
 
@@ -18,11 +20,11 @@ private:
     int field_height_;
 
 public:
-    Cursor(int field_width, int field_height, int x = 0, int y = 0):
+    Cursor(int field_width, int field_height, int x = 0, int y = 0);
 
     Position getPosition();
     void setPosition(Position pos);
     void moveCursor(Direction dir);
-}
+};
 
 #endif

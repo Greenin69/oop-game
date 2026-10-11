@@ -2,9 +2,9 @@
 #define ROBOT_HOG
 
 enum class Affiliation {
-    player;
-    enemy;
-    ally;
+    player,
+    enemy,
+    ally
 };
 
 

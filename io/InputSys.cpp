@@ -1,3 +1,6 @@
+#include <termios.h>
+#include <unistd.h>
+
 #include "InputSys.hpp"
 
 
