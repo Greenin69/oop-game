@@ -15,7 +15,7 @@ echo "OBJ_DIR = $OBJ_DIR" >> $MAKEFILE
 echo -n "OBJECTS = " >> $MAKEFILE
 find . -type f -name "*.cpp" -print |
 while read file; do
-    echo -n "$(basename -s .cpp $file).o " >> $MAKEFILE
+    echo -n "$OBJ_DIR/$(basename -s .cpp $file).o " >> $MAKEFILE
 done
 
 echo -e "\n" >> $MAKEFILE
@@ -31,6 +31,7 @@ echo -e "\t if [ ! -d \$(OBJ_DIR) ]; then mkdir \$(OBJ_DIR); fi\n" >> $MAKEFILE
 find . -type f -name "*.cpp" -print |
 while read file; do
     ofile="$(basename -s .cpp $file).o"
+    echo -n "$OBJ_DIR/" >> $MAKEFILE
     $CC -MM "$file" >> $MAKEFILE
     echo -e "\t\$(CC) \$(CFLAGS) -c $file -o \$(OBJ_DIR)/$ofile\n" >> $MAKEFILE
 done
