@@ -1,6 +1,17 @@
 #ifndef ROBOT_HOG
 #define ROBOT_HOG
 
+#define RB_DEFAULT_HP 100
+#define RB_DEFAULT_AP 10
+
+#define RB_DEFAULT_DAMAGE 30
+#define RB_DEFAULT_ATTACK_RANGE 5
+
+#define RB_DEFAULT_VISUAL_RANGE 10
+
+#define RB_EXP_ON_DEATH 50
+#define RB_LVLUP_BONUS 1.2
+
 enum class Affiliation {
     player,
     enemy,
@@ -18,20 +29,26 @@ private:
     int max_ap_;
     int cur_ap_;
 
+    int damage_;
+    int attack_range_;
+
+    int visual_range_;
+
     int level_;
     int exp_;
     int exp_to_next_lvl_;
 
-    int damage_;
-    int attack_range_;
 
 public:
-    Robot(Affiliation affiliation);
+    Robot(Affiliation affiliation, int level = 1);
 
     Affiliation getAffiliation();
 
-    bool isDead();
+    void giveEXP(Robot *reciever);
+    void recieveEXP(int exp);
+    void lvlUp();
 
+    bool isDead();
     void recieveDamage(int income_damage);
     void dealDamage(Robot *target);
 

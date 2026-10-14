@@ -1,11 +1,38 @@
 #include "Robot.hpp"
 
 
-Robot::Robot(Affiliation affiliation): affiliation_(affiliation) {
+Robot::Robot(Affiliation affiliation, int level): affiliation_(affiliation), level_(level) {
+    max_hp_ = RB_DEFAULT_HP;
+    cur_hp_ = max_hp_;
+
+    max_ap_ = RB_DEFAULT_AP;
+    cur_ap_ = max_ap;
+
+    damage_ = RB_DEFAULT_DAMAGE;
+    attack_range_ = RB_DEFAULT_ATTACK_RANGE;
+
+    visual_range_ = RB_DEFAULT_VISUAL_RANGE;
 }
 
 Affiliation Robot::getAffiliation() {
     return affiliation_;
+}
+
+void Robot::giveEXP(Robot *reciever) {
+    reciever->recieveEXP(RB_EXP_ON_DEATH * level_);
+}
+
+void recieveEXP(int exp) {
+    exp_ += exp;
+    if (exp_ >= exp_to_next_lvl_) {
+        lvlUp();
+    }
+}
+
+void lvlUp() {
+    exp_ -= exp_to_next_lvl_;
+    exp_to_next_lvl_ *= RB_LVLUP_BONUS;
+
 }
 
 bool Robot::isDead() {
