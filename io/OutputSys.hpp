@@ -22,6 +22,7 @@ private:
 
     Cursor *field_cursor_;
 
+    unsigned int frame_;
 public:
     OutputSys(Field *field, Cursor *cursor);
     ~OutputSys();

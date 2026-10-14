@@ -10,7 +10,7 @@ enum class Affiliation {
 
 class Robot {
 private:
-    Affiliation affiliation;
+    Affiliation affiliation_;
 
     int max_hp_;
     int cur_hp_;
@@ -26,7 +26,7 @@ private:
     int attack_range_;
 
 public:
-    Robot();
+    Robot(Affiliation affiliation);
 
     Affiliation getAffiliation();
 

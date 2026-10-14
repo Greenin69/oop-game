@@ -14,6 +14,8 @@ OutputSys::OutputSys(Field *field, Cursor *cursor): field_(field), field_cursor_
         std::cout << '\n';
     }
     saveCursorPosition();
+
+    frame_ = 0;
 }
 
 OutputSys::~OutputSys() {
@@ -22,7 +24,9 @@ OutputSys::~OutputSys() {
 
 
 void OutputSys::drawFieldNormal() {
-    moveCursorUp(field_height_);
+    moveCursorUp(field_height_ + 1);
+
+    std::cout << "frame: " << ++frame_ << '\n';
 
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {

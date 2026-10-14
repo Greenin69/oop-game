@@ -1,11 +1,11 @@
 #include "Robot.hpp"
 
 
-Robot::Robot() {
+Robot::Robot(Affiliation affiliation): affiliation_(affiliation) {
 }
 
 Affiliation Robot::getAffiliation() {
-    return affiliation;
+    return affiliation_;
 }
 
 bool Robot::isDead() {
