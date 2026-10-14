@@ -44,6 +44,8 @@ public:
 
     Affiliation getAffiliation();
 
+    int getAvailableAP();
+
     void giveEXP(Robot *reciever);
     void recieveEXP(int exp);
     void lvlUp();

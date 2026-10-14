@@ -54,7 +54,7 @@ void OutputSys::drawFieldNormal() {
     restoreCursorPosition();
 }
 
-void OutputSys::drawFieldMovement(std::unordered_set<Tile*> *highlighted_tiles) {
+void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles) {
     moveCursorUp(field_height_);
 
     for (int y = 0; y < field_height_; y++) {
@@ -72,7 +72,7 @@ void OutputSys::drawFieldMovement(std::unordered_set<Tile*> *highlighted_tiles) 
             std::string bg_color = TC_DEFAULT_BG;
             bool selected_tile = false;
 
-            if (highlighted_tiles->contains(tile)) {
+            if (highlighted_tiles->contains(Position{x, y})) {
                  bg_color = TC_BLUE_BG;
                  selected_tile = true;
             }

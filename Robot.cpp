@@ -6,7 +6,7 @@ Robot::Robot(Affiliation affiliation, int level): affiliation_(affiliation), lev
     cur_hp_ = max_hp_;
 
     max_ap_ = RB_DEFAULT_AP;
-    cur_ap_ = max_ap;
+    cur_ap_ = max_ap_;
 
     damage_ = RB_DEFAULT_DAMAGE;
     attack_range_ = RB_DEFAULT_ATTACK_RANGE;
@@ -18,18 +18,22 @@ Affiliation Robot::getAffiliation() {
     return affiliation_;
 }
 
+int Robot::getAvailableAP() {
+    return cur_ap_;
+}
+
 void Robot::giveEXP(Robot *reciever) {
     reciever->recieveEXP(RB_EXP_ON_DEATH * level_);
 }
 
-void recieveEXP(int exp) {
+void Robot::recieveEXP(int exp) {
     exp_ += exp;
     if (exp_ >= exp_to_next_lvl_) {
         lvlUp();
     }
 }
 
-void lvlUp() {
+void Robot::lvlUp() {
     exp_ -= exp_to_next_lvl_;
     exp_to_next_lvl_ *= RB_LVLUP_BONUS;
 

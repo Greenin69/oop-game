@@ -8,6 +8,8 @@ int main() {
     Field *level_field = new Field(10, 10);
     Cursor *level_cursor = new Cursor(level_field->getWidth(), level_field->getHeight());
 
+    level_field->getTile(Position{5, 5})->setAPCost(0);
+
     Robot *player = new Robot(Affiliation::player);
     Robot *enemy = new Robot(Affiliation::enemy);
     Robot *ally = new Robot(Affiliation::ally);

@@ -17,7 +17,7 @@ void NormalState::handleInput(Key key) {
         case Key::right:
             context_->cursor_->moveCursor(Direction::right);
             break;
-/*
+
         case Key::select:
             Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
             if (robot && robot->getAffiliation() == Affiliation::player) {
@@ -25,7 +25,7 @@ void NormalState::handleInput(Key key) {
                 return;
             }
             break;
-*/
+
     }
 }
 
@@ -37,16 +37,48 @@ void NormalState::draw() {
 
 // Move State
 
-/*
+
 MoveState::MoveState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
 
-void onEnter() {
-    available_tiles_ = new std::unordered_set<Tile*>;
-    findMoveTiles(available_tiles_, context_->field_->getRobotPosition());
+void MoveState::onEnter() {
+    available_tiles_ = context_->field_->findValidMoves(selected_robot_);
 }
 
-void onExit() {
+void MoveState::onExit() {
     delete available_tiles_;
 }
 
-*/
+void MoveState::handleInput(Key key) {
+    switch (key) {
+        case Key::up:
+            context_->cursor_->moveCursor(Direction::up);
+            break;
+        case Key::down:
+            context_->cursor_->moveCursor(Direction::down);
+            break;
+        case Key::left:
+            context_->cursor_->moveCursor(Direction::left);
+            break;
+        case Key::right:
+            context_->cursor_->moveCursor(Direction::right);
+            break;
+
+        case Key::cancel:
+            context_->changeState(std::make_unique<NormalState>(context_));
+            return;
+            break;
+
+        case Key::select:
+            Position cursor_pos = context_->cursor_->getPosition();
+            if (available_tiles_->contains(cursor_pos)) {
+                context_->field_->moveRobot(selected_robot_, cursor_pos);
+                context_->changeState(std::make_unique<NormalState>(context_));
+                return;
+            }
+            break;
+    }
+}
+
+void MoveState::draw() {
+    context_->io_->output_->drawFieldMovement(available_tiles_);
+}

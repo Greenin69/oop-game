@@ -1,4 +1,5 @@
 #include <stdexcept>
+#include <queue>
 
 #include "Field.hpp"
 
@@ -90,3 +91,54 @@ void Field::removeRobot(Robot *robot) {
         robots_on_field_.erase(robot);
     }
 }
+
+
+std::unordered_map<Position, int> * Field::findValidMoves(Robot *robot) {
+    if (!robot) return nullptr;
+
+    std::unordered_map<Position, int> *valid_moves = new std::unordered_map<Position, int>;
+
+    int robot_ap = robot->getAvailableAP();
+    Position start_pos = getRobotPosition(robot);
+
+    std::queue<Position> queue;
+    queue.push(start_pos);
+
+    (*valid_moves)[start_pos] = 0;
+
+    int dx[] = {1, -1, 0, 0};
+    int dy[] = {0, 0, 1, -1};
+
+    while (!queue.empty()) {
+        Position curent = queue.front();
+        queue.pop();
+        int curent_cost = (*valid_moves)[curent];
+
+        for (int i = 0; i < 4; i++) {
+            Position next = {curent.x + dx[i], curent.y + dy[i]};
+            if (next.x < 0 || next.x >= width_ || next.y < 0 || next.y >= height_) {
+                continue;
+            }
+
+            Tile *next_tile = getTile(next);
+            if (next_tile->getStandingRobot() || next_tile->getAPCost() == 0) {
+                continue;
+            }
+
+            int next_cost = curent_cost + next_tile->getAPCost();
+            if (next_cost > robot_ap) {
+                continue;
+            }
+
+            auto search = valid_moves->find(next);
+            if (search == valid_moves->end() || next_cost < (*valid_moves)[next]) {
+                (*valid_moves)[next] = next_cost;
+                queue.push(next);
+            }
+        }
+    }
+    return valid_moves;
+}
+
+
+

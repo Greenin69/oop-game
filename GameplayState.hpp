@@ -32,11 +32,10 @@ public:
 };
 
 
-/*
 class MoveState: public GameplayState {
 private:
     Robot *selected_robot_;
-    std::unordered_set<Tile*> *available_tiles_;
+    std::unordered_map<Position, int> *available_tiles_;
 
 public:
     MoveState(GameCycle *context, Robot *robot);
@@ -50,7 +49,6 @@ public:
 class AttackState: public GameplayState {
 private:
     Robot *selected_robot_;
-    std::unordered_set<Tile*> available_tiles_;
 
 public:
     AttackState(GameCycle &gc, Robot *robot);
@@ -60,5 +58,5 @@ public:
     void handleInput(Key key) override;
     void draw() override;
 };
-*/
+
 #endif

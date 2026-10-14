@@ -8,11 +8,6 @@
 #include "../Tile.hpp"
 #include "../Cursor.hpp"
 
-enum class HighlightType {
-    none,
-    move,
-    attack
-};
 
 class OutputSys {
 private:
@@ -28,7 +23,7 @@ public:
     ~OutputSys();
 
     void drawFieldNormal();
-    void drawFieldMovement(std::unordered_set<Tile*> *highlighted_tiles);
+    void drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles);
     void drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles);
 
 private:

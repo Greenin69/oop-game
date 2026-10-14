@@ -2,7 +2,7 @@ CC = g++
 CFLAGS = -Wall
 TARGET = game
 OBJ_DIR = obj
-OBJECTS = $(OBJ_DIR)/Cursor.o $(OBJ_DIR)/Field.o $(OBJ_DIR)/Tile.o $(OBJ_DIR)/InputSys.o $(OBJ_DIR)/OutputSys.o $(OBJ_DIR)/IOCore.o $(OBJ_DIR)/GameCycle.o $(OBJ_DIR)/GameplayState.o $(OBJ_DIR)/Robot.o $(OBJ_DIR)/main.o 
+OBJECTS = $(OBJ_DIR)/IOCore.o $(OBJ_DIR)/InputSys.o $(OBJ_DIR)/OutputSys.o $(OBJ_DIR)/Tile.o $(OBJ_DIR)/Field.o $(OBJ_DIR)/Cursor.o $(OBJ_DIR)/GameCycle.o $(OBJ_DIR)/GameplayState.o $(OBJ_DIR)/Robot.o $(OBJ_DIR)/main.o 
 
 all: obj_dir $(OBJECTS)
 	$(CC) $(CFLAGS) $(OBJECTS) -o $(TARGET)
@@ -10,14 +10,10 @@ all: obj_dir $(OBJECTS)
 obj_dir:
 	 if [ ! -d $(OBJ_DIR) ]; then mkdir $(OBJ_DIR); fi
 
-$(OBJ_DIR)/Cursor.o: Cursor.cpp Cursor.hpp Field.hpp Tile.hpp Robot.hpp
-	$(CC) $(CFLAGS) -c ./Cursor.cpp -o $(OBJ_DIR)/Cursor.o
-
-$(OBJ_DIR)/Field.o: Field.cpp Field.hpp Tile.hpp Robot.hpp
-	$(CC) $(CFLAGS) -c ./Field.cpp -o $(OBJ_DIR)/Field.o
-
-$(OBJ_DIR)/Tile.o: Tile.cpp Tile.hpp Robot.hpp
-	$(CC) $(CFLAGS) -c ./Tile.cpp -o $(OBJ_DIR)/Tile.o
+$(OBJ_DIR)/IOCore.o: io/IOCore.cpp io/IOCore.hpp io/InputSys.hpp io/OutputSys.hpp \
+ io/../Field.hpp io/../Tile.hpp io/../Robot.hpp io/../Tile.hpp \
+ io/../Cursor.hpp io/../Field.hpp
+	$(CC) $(CFLAGS) -c ./io/IOCore.cpp -o $(OBJ_DIR)/IOCore.o
 
 $(OBJ_DIR)/InputSys.o: io/InputSys.cpp io/InputSys.hpp
 	$(CC) $(CFLAGS) -c ./io/InputSys.cpp -o $(OBJ_DIR)/InputSys.o
@@ -27,10 +23,14 @@ $(OBJ_DIR)/OutputSys.o: io/OutputSys.cpp io/OutputSys.hpp io/../Field.hpp \
  io/../Field.hpp io/esc_codes.hpp
 	$(CC) $(CFLAGS) -c ./io/OutputSys.cpp -o $(OBJ_DIR)/OutputSys.o
 
-$(OBJ_DIR)/IOCore.o: io/IOCore.cpp io/IOCore.hpp io/InputSys.hpp io/OutputSys.hpp \
- io/../Field.hpp io/../Tile.hpp io/../Robot.hpp io/../Tile.hpp \
- io/../Cursor.hpp io/../Field.hpp
-	$(CC) $(CFLAGS) -c ./io/IOCore.cpp -o $(OBJ_DIR)/IOCore.o
+$(OBJ_DIR)/Tile.o: Tile.cpp Tile.hpp Robot.hpp
+	$(CC) $(CFLAGS) -c ./Tile.cpp -o $(OBJ_DIR)/Tile.o
+
+$(OBJ_DIR)/Field.o: Field.cpp Field.hpp Tile.hpp Robot.hpp
+	$(CC) $(CFLAGS) -c ./Field.cpp -o $(OBJ_DIR)/Field.o
+
+$(OBJ_DIR)/Cursor.o: Cursor.cpp Cursor.hpp Field.hpp Tile.hpp Robot.hpp
+	$(CC) $(CFLAGS) -c ./Cursor.cpp -o $(OBJ_DIR)/Cursor.o
 
 $(OBJ_DIR)/GameCycle.o: GameCycle.cpp GameCycle.hpp GameplayState.hpp io/IOCore.hpp \
  io/InputSys.hpp io/OutputSys.hpp io/../Field.hpp io/../Tile.hpp \
