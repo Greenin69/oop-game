@@ -7,7 +7,9 @@
 Key InputSys::readKey() {
     char ch;
 
-    read(STDIN_FILENO, &ch, 1);
+    if (read(STDIN_FILENO, &ch, 1) == 0) {
+        return Key::none;
+    }
 
     switch (ch) {
         case 'q': return Key::quit;

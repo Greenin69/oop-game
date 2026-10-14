@@ -32,6 +32,7 @@ public:
 };
 
 
+/*
 class MoveState: public GameplayState {
 private:
     Robot *selected_robot_;
@@ -46,7 +47,6 @@ public:
     void draw() override;
 };
 
-/*
 class AttackState: public GameplayState {
 private:
     Robot *selected_robot_;

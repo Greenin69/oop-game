@@ -24,8 +24,9 @@ public:
     Key readKey();
 
     void run();
+/*
     void endTurn();
-
     bool checkEndTurn();
+*/
 };
 #endif

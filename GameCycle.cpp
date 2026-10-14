@@ -32,18 +32,20 @@ void GameCycle::run() {
             case Key::quit:
                 game_running = false;
                 break;
+/*
             case Key::turn_end:
                 endTurn();
                 break;
+*/
             default:
                 current_state_->handleInput(pressed_key);
                 break;
         }
-
+/*
         if (checkEndTurn()) {
             endTurn();
         }
-
+*/
         current_state_->draw();
     }
 }

@@ -17,7 +17,7 @@ void NormalState::handleInput(Key key) {
         case Key::right:
             context_->cursor_->moveCursor(Direction::right);
             break;
-
+/*
         case Key::select:
             Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
             if (robot && robot->getAffiliation() == Affiliation::player) {
@@ -25,6 +25,7 @@ void NormalState::handleInput(Key key) {
                 return;
             }
             break;
+*/
     }
 }
 
@@ -36,15 +37,16 @@ void NormalState::draw() {
 
 // Move State
 
+/*
 MoveState::MoveState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
 
 void onEnter() {
-//    available_tiles_ = new std::unordered_set<Tile*>;
-//    findMoveTiles(available_tiles_, context_->field_->getRobotPosition());
+    available_tiles_ = new std::unordered_set<Tile*>;
+    findMoveTiles(available_tiles_, context_->field_->getRobotPosition());
 }
 
 void onExit() {
-//    delete available_tiles_;
+    delete available_tiles_;
 }
 
-
+*/

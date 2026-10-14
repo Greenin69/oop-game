@@ -1,5 +1,6 @@
 #include <termios.h>
 #include <unistd.h>
+#include <cstdio>
 
 #include "IOCore.hpp"
 
@@ -7,6 +8,8 @@
 IOCore::IOCore(Field *field, Cursor *cursor) {
     saveOriginalSettings();
     setGameSettings();
+
+    std::setvbuf(stdout, nullptr, _IONBF, 0);
 
     input_ = new InputSys;
     output_ = new OutputSys(field, cursor);
