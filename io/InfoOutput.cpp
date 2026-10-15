@@ -66,6 +66,45 @@ void InfoOutput::printRobotInfo(Robot *robot) {
     restoreCursorPosition();
 }
 
+
+void InfoOutput::printMoveTileInfo(std::unordered_map<Position, int> *highlighted_tiles, Position pos, int robot_ap) {
+    clearInfoScreen();
+
+    moveCursorUp(field_height_);
+    moveCursorToColumn(field_width_ * 3 + 1);
+
+    Tile *tile = field_->getTile(pos);
+
+    if (tile->getStandingRobot()) {
+        printRobotInfo(tile->getStandingRobot());
+        return;
+    }
+
+    std::cout << "Tile";
+    takeNextLine();
+
+    int ap_cost = tile->getAPCost();
+    if (ap_cost == 0) {
+        std::cout << "Impassable";
+    }
+    else if (highlighted_tiles->contains(pos)) {
+        int move_cost = (*highlighted_tiles)[pos];
+        if (robot_ap - move_cost == 0) {
+            std::cout << "AP: " << robot_ap << " -> " << TC_RED_FG << 0 << TC_DEFAULT_FG;
+        }
+        else {
+            std::cout << "AP: " << robot_ap << " -> " << TC_YELLOW_FG << robot_ap - move_cost
+                      << TC_DEFAULT_FG;
+        }
+    }
+    else {
+        std::cout << "AP cost: " << ap_cost;
+    }
+
+    restoreCursorPosition();
+}
+
+
 void InfoOutput::clearInfoScreen() {
     moveCursorUp(field_height_);
     moveCursorToColumn(field_width_ * 3 + 1);

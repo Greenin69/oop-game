@@ -32,6 +32,7 @@ void NormalState::handleInput(Key key) {
 
 void NormalState::draw() {
     context_->io_->output_->drawFieldNormal();
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition());
 }
 
 
@@ -81,4 +82,5 @@ void MoveState::handleInput(Key key) {
 
 void MoveState::draw() {
     context_->io_->output_->drawFieldMovement(available_tiles_);
+    context_->io_->info_out_->printMoveTileInfo(available_tiles_, context_->cursor_->getPosition(), selected_robot_->getAvailableAP());
 }

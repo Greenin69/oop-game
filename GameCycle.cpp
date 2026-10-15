@@ -22,7 +22,6 @@ Key GameCycle::readKey() {
 
 void GameCycle::render() {
     current_state_->draw();
-    io_->info_out_->printTileInfo(cursor_->getPosition());
 }
 
 void GameCycle::run() {
