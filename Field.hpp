@@ -2,6 +2,7 @@
 #define FIELD_HOG
 
 #include <unordered_map>
+#include <unordered_set>
 
 #include "Tile.hpp"
 #include "Robot.hpp"
@@ -52,6 +53,7 @@ public:
     void moveRobot(Robot *robot, Position to, int move_cost);
 
     std::unordered_map<Position, int> * findValidMoves(Robot *robot);
+    std::unordered_set<Position> * findAllTilesInRange(Position pos, int range);
 
     void restoreRobotsAP();
 };

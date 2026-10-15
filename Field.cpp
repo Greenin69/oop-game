@@ -144,6 +144,47 @@ std::unordered_map<Position, int> * Field::findValidMoves(Robot *robot) {
 }
 
 
+// struct-helper for findAllTilesInRange
+struct PosRange {
+    Position pos;
+    int range;
+
+    bool operator== (const PosRange &other) const {
+        return pos == other.pos && range == other.range;
+    }
+}
+
+template<>
+struct std::hash<PosRange> {
+    std::size_t operator() (const PosRange &pr) const noexcept {
+        std::size_t h1 = std::hash<int>{}(pr.pos);
+        std::size_t h2 = std::hash<int>{}(pr.range);
+        return h1 ^ (h2 << 1);
+    }
+};
+
+
+std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int range) {
+    std::unordered_set<Position> * available_tiles_ = new std::unordered_set<Position>;
+
+    std::queue<PosRange> queue;
+    queue.push(PosRange{pos, range});
+
+    int dx[] = {1, -1, 0, 0};
+    int dy[] = {0, 0, 1, -1};
+
+    while (!queue.empty()) {
+        PosRange current = queue.front();
+        queue.pop();
+        Position cur_pos = current.pos;
+
+        for (int i = 0; i < 4; i++) {
+            
+        }
+    }
+}
+
+
 void Field::restoreRobotsAP() {
     for (auto iter = robots_on_field_.begin(); iter != robots_on_field_.end(); iter++) {
         Robot *robot = iter->first;

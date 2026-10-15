@@ -84,3 +84,8 @@ void MoveState::draw() {
     context_->io_->output_->drawFieldMovement(available_tiles_);
     context_->io_->info_out_->printMoveTileInfo(available_tiles_, context_->cursor_->getPosition(), selected_robot_->getAvailableAP());
 }
+
+
+// Attack state
+
+
