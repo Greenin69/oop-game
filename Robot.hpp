@@ -44,7 +44,14 @@ public:
 
     Affiliation getAffiliation();
 
+
+    int getLVL();
+    int getMaxHP();
+    int getCurrentHP();
+    int getMaxAP();
     int getAvailableAP();
+    int getAttackRange();
+    int getVisualRange();
 
     void giveEXP(Robot *reciever);
     void recieveEXP(int exp);

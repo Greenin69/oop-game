@@ -23,6 +23,8 @@ public:
     void changeState(std::unique_ptr<GameplayState> new_state);
     Key readKey();
 
+    void render();
+
     void run();
 /*
     void endTurn();

@@ -10,7 +10,7 @@
 
 
 class OutputSys {
-private:
+protected:
     Field *field_;
     int field_height_;
     int field_width_;
@@ -19,7 +19,7 @@ private:
 
     unsigned int frame_;
 public:
-    OutputSys(Field *field, Cursor *cursor);
+    OutputSys(Field *field, Cursor *cursor, bool reserve_lines = true);
     ~OutputSys();
 
     void drawFieldNormal();
@@ -33,12 +33,15 @@ private:
     void hideCursor();
     void showCursor();
 
+protected:
     void saveCursorPosition();
     void restoreCursorPosition();
 
     void moveCursorUp(int n);
     void moveCursorDown(int n);
     void moveCursorToColumn(int n);
+
+    void eraseAfterCursor();
 };
 
 #endif

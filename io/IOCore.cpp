@@ -13,6 +13,7 @@ IOCore::IOCore(Field *field, Cursor *cursor) {
 
     input_ = new InputSys;
     output_ = new OutputSys(field, cursor);
+    info_out_ = new InfoOutput(field, cursor);
 }
 
 IOCore::~IOCore() {
@@ -23,6 +24,7 @@ IOCore::~IOCore() {
 
     delete input_;
     delete output_;
+    delete info_out_;
 }
 
 

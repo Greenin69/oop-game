@@ -18,9 +18,32 @@ Affiliation Robot::getAffiliation() {
     return affiliation_;
 }
 
+int Robot::getLVL() {
+    return level_;
+}
+
+int Robot::getMaxHP() {
+    return max_hp_;
+}
+int Robot::getCurrentHP() {
+    return cur_hp_;
+}
+
+int Robot::getMaxAP() {
+    return max_ap_;
+}
 int Robot::getAvailableAP() {
     return cur_ap_;
 }
+
+int Robot::getAttackRange() {
+    return attack_range_;
+}
+
+int Robot::getVisualRange() {
+    return visual_range_;
+}
+
 
 void Robot::giveEXP(Robot *reciever) {
     reciever->recieveEXP(RB_EXP_ON_DEATH * level_);

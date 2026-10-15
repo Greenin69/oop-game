@@ -5,11 +5,11 @@
 
 
 Field::Field(int height, int width): height_(height), width_(width) {
-    if (height_ < 5 || width_ < 5) {
-        throw std::range_error("Minimal size of field: 5x5");
+    if (height_ < 10 || width_ < 10) {
+        throw std::range_error("Minimal size of field: 10x10");
     }
-    if (height_ > 20 || width_ > 20) {
-        throw std::range_error("Maximal size of field: 20x20");
+    if (height_ > 35 || width_ > 35) {
+        throw std::range_error("Maximal size of field: 35x35");
     }
 
     field_ = new Tile*[height_];

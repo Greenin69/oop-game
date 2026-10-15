@@ -5,6 +5,7 @@
 
 #include "InputSys.hpp"
 #include "OutputSys.hpp"
+#include "InfoOutput.hpp"
 
 class IOCore {
 private:
@@ -14,6 +15,7 @@ private:
 public:
     InputSys *input_;
     OutputSys *output_;
+    InfoOutput *info_out_;
 
     IOCore(Field *filed, Cursor *cursor);
     ~IOCore();

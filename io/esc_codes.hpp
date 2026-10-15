@@ -16,6 +16,7 @@
 #define TC_NEXTCOL "\033[C"
 #define TC_PREVCOL "\033[D"
 
+#define TC_ERRASE_AFTER_CURSOR "\033[0K"
 
 // color manipulations
 

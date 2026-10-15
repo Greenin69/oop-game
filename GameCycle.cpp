@@ -20,8 +20,13 @@ Key GameCycle::readKey() {
     return io_->input_->readKey();
 }
 
-void GameCycle::run() {
+void GameCycle::render() {
     current_state_->draw();
+    io_->info_out_->printTileInfo(cursor_->getPosition());
+}
+
+void GameCycle::run() {
+    render();
 
     bool game_running = true;
     while (game_running) {
@@ -46,6 +51,6 @@ void GameCycle::run() {
             endTurn();
         }
 */
-        current_state_->draw();
+        render();
     }
 }

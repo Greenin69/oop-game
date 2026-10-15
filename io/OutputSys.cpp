@@ -4,16 +4,18 @@
 #include "esc_codes.hpp"
 
 
-OutputSys::OutputSys(Field *field, Cursor *cursor): field_(field), field_cursor_(cursor)
+OutputSys::OutputSys(Field *field, Cursor *cursor, bool reserve_lines): field_(field), field_cursor_(cursor)
 {
     field_height_ = field_->getHeight();
     field_width_ = field_->getWidth();
     hideCursor();
 
-    for (int i = 0; i < field_height_ + 1; i++) {
-        std::cout << '\n';
+    if (reserve_lines) {
+        for (int i = 0; i < field_height_ + 1; i++) {
+            std::cout << '\n';
+        }
+        saveCursorPosition();
     }
-    saveCursorPosition();
 
     frame_ = 0;
 }
@@ -51,7 +53,7 @@ void OutputSys::drawFieldNormal() {
         }
         moveCursorDown(1);
     }
-    restoreCursorPosition();
+//    restoreCursorPosition();
 }
 
 void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles) {
@@ -98,7 +100,7 @@ void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted
         }
         moveCursorDown(1);
     }
-    restoreCursorPosition();
+//    restoreCursorPosition();
 }
 
 void OutputSys::drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles) {
@@ -188,4 +190,8 @@ void OutputSys::saveCursorPosition() {
 
 void OutputSys::restoreCursorPosition() {
     std::cout << TC_RESTOREPOS;
+}
+
+void OutputSys::eraseAfterCursor() {
+    std::cout << TC_ERRASE_AFTER_CURSOR;
 }

@@ -1,0 +1,84 @@
+#include <iostream>
+
+#include "InfoOutput.hpp"
+#include "esc_codes.hpp"
+
+
+InfoOutput::InfoOutput(Field *field, Cursor *cursor): OutputSys::OutputSys(field, cursor, false) {}
+
+void InfoOutput::printTileInfo(Position pos) {
+    clearInfoScreen();
+
+    moveCursorUp(field_height_);
+    moveCursorToColumn(field_width_ * 3 + 1);
+
+    Tile *tile = field_->getTile(pos);
+
+    if (tile->getStandingRobot()) {
+        printRobotInfo(tile->getStandingRobot());
+        return;
+    }
+
+    std::cout << "Tile";
+    takeNextLine();
+
+    int ap_cost = tile->getAPCost();
+    if (ap_cost == 0) {
+        std::cout << "Impassable";
+    }
+    else {
+        std::cout << "AP cost: " << ap_cost;
+    }
+
+    restoreCursorPosition();
+}
+
+
+void InfoOutput::printRobotInfo(Robot *robot) {
+    Affiliation affiliation = robot->getAffiliation();
+
+    switch (affiliation) {
+        case Affiliation::player:
+            std::cout << "Robot";
+            break;
+        case Affiliation::enemy:
+            std::cout << "Enemy robot";
+            break;
+        case Affiliation::ally:
+            std::cout << "Ally robot";
+            break;
+    }
+    takeNextLine();
+    std::cout << "LVL: " << robot->getLVL();
+    takeNextLine();
+
+    std::cout << "AP: " << robot->getAvailableAP() << "/" << robot->getMaxAP();
+    takeNextLine();
+
+    std::cout << "HP: " << robot->getCurrentHP() << "/" << robot->getMaxHP();
+    takeNextLine();
+
+    std::cout << "Attack Range: " << robot->getAttackRange();
+    takeNextLine();
+
+    std::cout << "Visual Range: " << robot->getVisualRange();
+
+    restoreCursorPosition();
+}
+
+void InfoOutput::clearInfoScreen() {
+    moveCursorUp(field_height_);
+    moveCursorToColumn(field_width_ * 3 + 1);
+
+    for (int i = 0; i < field_height_; i++) {
+        eraseAfterCursor();
+        takeNextLine();
+    }
+
+    restoreCursorPosition();
+}
+
+void InfoOutput::takeNextLine() {
+    moveCursorDown(1);
+    moveCursorToColumn(field_width_ * 3 + 1);
+}
