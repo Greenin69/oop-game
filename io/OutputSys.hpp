@@ -17,7 +17,6 @@ protected:
 
     Cursor *field_cursor_;
 
-    unsigned int frame_;
 public:
     OutputSys(Field *field, Cursor *cursor, bool reserve_lines = true);
     ~OutputSys();
@@ -25,6 +24,8 @@ public:
     void drawFieldNormal();
     void drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles);
     void drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles);
+
+    void updateTurnCounter(int turn);
 
 private:
     void drawTile(char content, char o_frame, std::string fg_color, std::string bg_color);

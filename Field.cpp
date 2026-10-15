@@ -144,4 +144,10 @@ std::unordered_map<Position, int> * Field::findValidMoves(Robot *robot) {
 }
 
 
+void Field::restoreRobotsAP() {
+    for (auto iter = robots_on_field_.begin(); iter != robots_on_field_.end(); iter++) {
+        Robot *robot = iter->first;
+        robot->restoreAP();
+    }
+}
 

@@ -16,8 +16,6 @@ OutputSys::OutputSys(Field *field, Cursor *cursor, bool reserve_lines): field_(f
         }
         saveCursorPosition();
     }
-
-    frame_ = 0;
 }
 
 OutputSys::~OutputSys() {
@@ -25,10 +23,18 @@ OutputSys::~OutputSys() {
 }
 
 
-void OutputSys::drawFieldNormal() {
+void OutputSys::updateTurnCounter(int turn) {
     moveCursorUp(field_height_ + 1);
+    eraseAfterCursor();
 
-    std::cout << "frame: " << ++frame_ << '\n';
+    std::cout << "Turn: " << turn;
+
+    restoreCursorPosition();
+}
+
+
+void OutputSys::drawFieldNormal() {
+    moveCursorUp(field_height_);
 
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {

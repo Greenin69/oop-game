@@ -52,6 +52,7 @@ public:
     int getVisualRange();
 
     void spendAP(int ap);
+    void restoreAP();
 
     void giveEXP(Robot *reciever);
     void recieveEXP(int exp);

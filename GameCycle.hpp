@@ -11,6 +11,7 @@
 class GameCycle {
 private:
     std::unique_ptr<GameplayState> current_state_;
+    int turn_;
 
 public:
     Field *field_;
@@ -26,9 +27,8 @@ public:
     void render();
 
     void run();
-/*
-    void endTurn();
+
     bool checkEndTurn();
-*/
+    void endTurn();
 };
 #endif

@@ -51,6 +51,10 @@ void Robot::spendAP(int ap) {
     cur_ap_ -= ap;
 }
 
+void Robot::restoreAP() {
+    cur_ap_ = max_ap_;
+}
+
 void Robot::giveEXP(Robot *reciever) {
     reciever->recieveEXP(RB_EXP_ON_DEATH * level_);
 }

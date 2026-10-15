@@ -52,6 +52,8 @@ public:
     void moveRobot(Robot *robot, Position to, int move_cost);
 
     std::unordered_map<Position, int> * findValidMoves(Robot *robot);
+
+    void restoreRobotsAP();
 };
 
 #endif
