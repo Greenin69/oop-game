@@ -72,7 +72,7 @@ void MoveState::handleInput(Key key) {
         case Key::select:
             Position cursor_pos = context_->cursor_->getPosition();
             if (available_tiles_->contains(cursor_pos)) {
-                context_->field_->moveRobot(selected_robot_, cursor_pos);
+                context_->field_->moveRobot(selected_robot_, cursor_pos, (*available_tiles_)[cursor_pos]);
                 context_->changeState(std::make_unique<NormalState>(context_));
                 return;
             }

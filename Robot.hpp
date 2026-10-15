@@ -43,8 +43,6 @@ public:
     Robot(Affiliation affiliation, int level = 1);
 
     Affiliation getAffiliation();
-
-
     int getLVL();
     int getMaxHP();
     int getCurrentHP();
@@ -52,6 +50,8 @@ public:
     int getAvailableAP();
     int getAttackRange();
     int getVisualRange();
+
+    void spendAP(int ap);
 
     void giveEXP(Robot *reciever);
     void recieveEXP(int exp);

@@ -45,10 +45,11 @@ public:
     Tile * getTile(Position pos);
     Tile * getTile(int x, int y);
 
-    Position getRobotPosition(Robot *robot);
-    void moveRobot(Robot *robot, Position to);
     void spawnRobot(Robot *robot, Position pos);
     void removeRobot(Robot *robot);
+
+    Position getRobotPosition(Robot *robot);
+    void moveRobot(Robot *robot, Position to, int move_cost);
 
     std::unordered_map<Position, int> * findValidMoves(Robot *robot);
 };

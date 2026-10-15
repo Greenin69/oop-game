@@ -44,6 +44,12 @@ int Robot::getVisualRange() {
     return visual_range_;
 }
 
+void Robot::spendAP(int ap) {
+    if (ap <= 0) return;
+    if (ap > cur_ap_) return;
+
+    cur_ap_ -= ap;
+}
 
 void Robot::giveEXP(Robot *reciever) {
     reciever->recieveEXP(RB_EXP_ON_DEATH * level_);

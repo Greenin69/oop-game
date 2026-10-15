@@ -62,14 +62,17 @@ Position Field::getRobotPosition(Robot *robot) {
 }
 
 
-void Field::moveRobot(Robot *robot, Position to) {
+void Field::moveRobot(Robot *robot, Position to, int move_cost) {
     Tile *from_tile = getTile(getRobotPosition(robot));
     Tile *to_tile = getTile(to);
 
     if (from_tile && to_tile) {
         from_tile->setStandingRobot(nullptr);
         to_tile->setStandingRobot(robot);
+
         robots_on_field_[robot] = to;
+
+        robot->spendAP(move_cost);
     }
 }
 
