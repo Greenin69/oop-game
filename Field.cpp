@@ -152,12 +152,12 @@ struct PosRange {
     bool operator== (const PosRange &other) const {
         return pos == other.pos && range == other.range;
     }
-}
+};
 
 template<>
 struct std::hash<PosRange> {
     std::size_t operator() (const PosRange &pr) const noexcept {
-        std::size_t h1 = std::hash<int>{}(pr.pos);
+        std::size_t h1 = std::hash<Position>{}(pr.pos);
         std::size_t h2 = std::hash<int>{}(pr.range);
         return h1 ^ (h2 << 1);
     }
@@ -165,10 +165,12 @@ struct std::hash<PosRange> {
 
 
 std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int range) {
-    std::unordered_set<Position> * available_tiles_ = new std::unordered_set<Position>;
+    std::unordered_set<Position> * tiles_in_range = new std::unordered_set<Position>;
 
     std::queue<PosRange> queue;
-    queue.push(PosRange{pos, range});
+    queue.push(PosRange{pos, 0});
+
+    tiles_in_range->insert(pos);
 
     int dx[] = {1, -1, 0, 0};
     int dy[] = {0, 0, 1, -1};
@@ -179,7 +181,20 @@ std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int rang
         Position cur_pos = current.pos;
 
         for (int i = 0; i < 4; i++) {
-            
+            Position next_pos = {cur_pos.x + dx[i], cur_pos.y + dy[i]};
+            if (next_pos.x < 0 || next_pos.x >= width_ || next_pos.y < 0 || next_pos.y >= height_) {
+                continue;
+            }
+
+            int next_range = current.range + 1;
+            if (next_range > range) {
+                continue;
+            }
+
+            if (!tiles_in_range->contains(next_pos)) {
+                tiles_in_range->insert(next_pos);
+                queue.push(PosRange{next_pos, next_range});
+            }
         }
     }
 }
