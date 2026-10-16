@@ -109,7 +109,7 @@ void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted
 //    restoreCursorPosition();
 }
 
-void OutputSys::drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles) {
+void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles) {
     moveCursorUp(field_height_);
 
     for (int y = 0; y < field_height_; y++) {
@@ -123,7 +123,7 @@ void OutputSys::drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles) {
             std::string bg_color = TC_DEFAULT_BG;
             bool selected_tile = false;
 
-            if (highlighted_tiles->contains(tile)) {
+            if (highlighted_tiles->contains(Position{x, y})) {
                  bg_color = TC_RED_BG;
                  selected_tile = true;
             }
@@ -148,7 +148,7 @@ void OutputSys::drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles) {
         }
         moveCursorDown(1);
     }
-    restoreCursorPosition();
+//    restoreCursorPosition();
 }
 
 void OutputSys::drawTile(char content = '.', char o_frame = ' ',

@@ -71,6 +71,10 @@ void MoveState::handleInput(Key key) {
 
         case Key::select:
             Position cursor_pos = context_->cursor_->getPosition();
+            if (context_->field_->getTile(cursor_pos)->getStandingRobot() == selected_robot_) {
+                context_->changeState(std::make_unique<AttackState>(context_, selected_robot_));
+                return;
+            }
             if (available_tiles_->contains(cursor_pos)) {
                 context_->field_->moveRobot(selected_robot_, cursor_pos, (*available_tiles_)[cursor_pos]);
                 context_->changeState(std::make_unique<NormalState>(context_));
@@ -88,4 +92,42 @@ void MoveState::draw() {
 
 // Attack state
 
+
+
+AttackState::AttackState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
+
+void AttackState::onEnter() {
+    available_tiles_ = context_->field_->findAllTilesInRange(context_->field_->getRobotPosition(selected_robot_), selected_robot_->getAttackRange());
+}
+
+void AttackState::onExit() {
+    delete available_tiles_;
+}
+
+void AttackState::handleInput(Key key) {
+    switch (key) {
+        case Key::up:
+            context_->cursor_->moveCursor(Direction::up);
+            break;
+        case Key::down:
+            context_->cursor_->moveCursor(Direction::down);
+            break;
+        case Key::left:
+            context_->cursor_->moveCursor(Direction::left);
+            break;
+        case Key::right:
+            context_->cursor_->moveCursor(Direction::right);
+            break;
+
+        case Key::cancel:
+            context_->changeState(std::make_unique<NormalState>(context_));
+            return;
+            break;
+    }
+}
+
+void AttackState::draw() {
+    context_->io_->output_->drawFieldAttack(available_tiles_);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition());
+}
 

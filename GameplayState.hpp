@@ -49,9 +49,10 @@ public:
 class AttackState: public GameplayState {
 private:
     Robot *selected_robot_;
+    std::unordered_set<Position> *available_tiles_;
 
 public:
-    AttackState(GameCycle &gc, Robot *robot);
+    AttackState(GameCycle *gc, Robot *robot);
 
     void onEnter() override;
     void onExit() override;

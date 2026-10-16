@@ -197,6 +197,7 @@ std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int rang
             }
         }
     }
+    return tiles_in_range;
 }
 
 

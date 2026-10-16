@@ -23,7 +23,7 @@ public:
 
     void drawFieldNormal();
     void drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles);
-    void drawFieldAttack(std::unordered_set<Tile*> *highlighted_tiles);
+    void drawFieldAttack(std::unordered_set<Position> *highlighted_tiles);
 
     void updateTurnCounter(int turn);
 
