@@ -6,6 +6,7 @@
 
 #define RB_DEFAULT_DAMAGE 30
 #define RB_DEFAULT_ATTACK_RANGE 5
+#define RB_DEFAULT_ATTACK_COST 2
 
 #define RB_DEFAULT_VISUAL_RANGE 10
 
@@ -62,6 +63,8 @@ public:
     void recieveDamage(int income_damage);
     void dealDamage(Robot *target);
 
+    void recieveHeal(int income_heal);
+    void heal(Robot *target);
 
 private:
     void checkParametrs();

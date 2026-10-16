@@ -84,9 +84,28 @@ void Robot::recieveDamage(int income_damage) {
 }
 
 void Robot::dealDamage(Robot *target) {
+    if (cur_ap_ < RB_DEFAULT_ATTACK_COST) {
+        return;
+    }
     target->recieveDamage(damage_);
+    spendAP(RB_DEFAULT_ATTACK_COST);
 }
 
+void Robot::recieveHeal(int income_heal) {
+    int missed_hp = max_hp_ - cur_hp_;
+    if (income_heal > missed_hp) {
+        income_heal = missed_hp;
+    }
+    cur_hp_ += income_heal;
+}
+
+void Robot::heal(Robot *target) {
+    if (cur_ap_ < RB_DEFAULT_ATTACK_COST) {
+        return;
+    }
+    target->recieveHeal(damage_ / 2);
+    spendAP(RB_DEFAULT_ATTACK_COST);
+}
 
 void Robot::checkParametrs() {
 }

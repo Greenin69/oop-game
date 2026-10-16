@@ -13,6 +13,7 @@ int main() {
     Robot *player = new Robot(Affiliation::player);
     Robot *enemy = new Robot(Affiliation::enemy);
     Robot *ally = new Robot(Affiliation::ally);
+    ally->recieveDamage(50);
 
     level_field->spawnRobot(player, Position{2, 4});
     level_field->spawnRobot(enemy, Position{8, 5});

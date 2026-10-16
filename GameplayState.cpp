@@ -123,6 +123,23 @@ void AttackState::handleInput(Key key) {
             context_->changeState(std::make_unique<NormalState>(context_));
             return;
             break;
+
+        case Key::select:
+            Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
+            if (robot && robot->getAffiliation() == Affiliation::enemy) {
+                selected_robot_->dealDamage(robot);
+                if (robot->isDead()) {
+                        context_->field_->removeRobot(robot);
+                }
+                context_->changeState(std::make_unique<NormalState>(context_));
+                return;
+            }
+            else if (robot && robot->getAffiliation() == Affiliation::ally) {
+                selected_robot_->heal(robot);
+                context_->changeState(std::make_unique<NormalState>(context_));
+                return;
+            }
+            break;
     }
 }
 
