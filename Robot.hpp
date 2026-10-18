@@ -1,6 +1,8 @@
 #ifndef ROBOT_HOG
 #define ROBOT_HOG
 
+#define RB_DEFAULT_NEXT_LVL_EXP 100
+
 #define RB_DEFAULT_HP 100
 #define RB_DEFAULT_AP 10
 
@@ -37,7 +39,7 @@ private:
 
     int level_;
     int exp_;
-    int exp_to_next_lvl_;
+    int next_lvl_exp_;
 
 
 public:
@@ -45,10 +47,13 @@ public:
 
     Affiliation getAffiliation();
     int getLVL();
+    int getEXP();
+    int getNextLvlExp();
     int getMaxHP();
     int getCurrentHP();
     int getMaxAP();
     int getAvailableAP();
+    int getDamage();
     int getAttackRange();
     int getVisualRange();
 

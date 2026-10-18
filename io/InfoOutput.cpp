@@ -39,7 +39,7 @@ void InfoOutput::printRobotInfo(Robot *robot) {
 
     switch (affiliation) {
         case Affiliation::player:
-            std::cout << "Robot";
+            std::cout << "Player robot";
             break;
         case Affiliation::enemy:
             std::cout << "Enemy robot";
@@ -52,10 +52,18 @@ void InfoOutput::printRobotInfo(Robot *robot) {
     std::cout << "LVL: " << robot->getLVL();
     takeNextLine();
 
+    if (affiliation == Affiliation::player) {
+        std::cout << "EXP: " << robot->getEXP() << "/" << robot->getNextLvlExp();
+        takeNextLine();
+    }
+
     std::cout << "AP: " << robot->getAvailableAP() << "/" << robot->getMaxAP();
     takeNextLine();
 
     std::cout << "HP: " << robot->getCurrentHP() << "/" << robot->getMaxHP();
+    takeNextLine();
+
+    std::cout << "Damage: " << robot->getDamage();
     takeNextLine();
 
     std::cout << "Attack Range: " << robot->getAttackRange();

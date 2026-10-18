@@ -52,6 +52,24 @@ Tile * Field::getTile(int x, int y) {
     return nullptr;
 }
 
+void Field::spawnRobot(Robot *robot, Position pos) {
+    Tile *tile = getTile(pos);
+    if (tile) {
+        tile->setStandingRobot(robot);
+        robots_on_field_[robot] = pos;
+    }
+}
+
+
+void Field::removeRobot(Robot *robot) {
+    Position pos = getRobotPosition(robot);
+    if (pos.x != -1) {
+        Tile *tile = getTile(pos);
+        tile->setStandingRobot(nullptr);
+        robots_on_field_.erase(robot);
+    }
+}
+
 
 Position Field::getRobotPosition(Robot *robot) {
     auto search = robots_on_field_.find(robot);
@@ -77,22 +95,21 @@ void Field::moveRobot(Robot *robot, Position to, int move_cost) {
 }
 
 
-void Field::spawnRobot(Robot *robot, Position pos) {
-    Tile *tile = getTile(pos);
-    if (tile) {
-        tile->setStandingRobot(robot);
-        robots_on_field_[robot] = pos;
+void Field::robotAttack(Robot *attacker, Robot *victim) {
+    if (!attacker || !victim) return;
+
+    attacker->dealDamage(victim);
+    if (victim->isDead()) {
+        victim->giveEXP(attacker);
+        removeRobot(victim);
     }
 }
 
 
-void Field::removeRobot(Robot *robot) {
-    Position pos = getRobotPosition(robot);
-    if (pos.x != -1) {
-        Tile *tile = getTile(pos);
-        tile->setStandingRobot(nullptr);
-        robots_on_field_.erase(robot);
-    }
+void Field::robotHeal(Robot *healer, Robot *patient) {
+    if (!healer || !patient) return;
+
+    healer->heal(patient);
 }
 
 

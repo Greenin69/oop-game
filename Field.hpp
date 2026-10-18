@@ -52,6 +52,9 @@ public:
     Position getRobotPosition(Robot *robot);
     void moveRobot(Robot *robot, Position to, int move_cost);
 
+    void robotAttack(Robot *attacker, Robot *victim);
+    void robotHeal(Robot *healer, Robot *patient);
+
     std::unordered_map<Position, int> * findValidMoves(Robot *robot);
     std::unordered_set<Position> * findAllTilesInRange(Position pos, int range);
 
