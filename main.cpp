@@ -19,7 +19,7 @@ int main() {
     player->recieveDamage(20);
     ally->recieveDamage(50);
 
-    level_field->spawnRobot(player, Position{2, 4});
+    level_field->spawnRobot(player, Position{2, 0});
     level_field->spawnRobot(enemy1, Position{8, 4});
     level_field->spawnRobot(enemy2, Position{8, 5});
     level_field->spawnRobot(enemy3, Position{5, 7});

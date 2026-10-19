@@ -17,6 +17,8 @@ protected:
 
     Cursor *field_cursor_;
 
+    std::unordered_set<Position> known_impassable_tiles;
+
 public:
     OutputSys(Field *field, Cursor *cursor, bool reserve_lines = true);
     ~OutputSys();
@@ -30,6 +32,8 @@ public:
 private:
     void drawTile(char content, char o_frame, std::string fg_color, std::string bg_color);
     char getFrameChar(Position pos);
+
+    std::unordered_set<Position> * findAllVisableTiles();
 
     void hideCursor();
     void showCursor();

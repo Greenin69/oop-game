@@ -36,13 +36,27 @@ void OutputSys::updateTurnCounter(int turn) {
 void OutputSys::drawFieldNormal() {
     moveCursorUp(field_height_);
 
+    std::unordered_set<Position> *visable_tiles = findAllVisableTiles();
+
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {
             Tile *tile = field_->getTile(x, y);
 
             char frame = getFrameChar(Position{x, y});
 
+            if (!visable_tiles->contains(Position{x, y})) {
+                if (known_impassable_tiles.contains(Position{x, y})) {
+                    drawTile('@', frame, TC_GRAY_FG, TC_DEFAULT_BG);
+                    continue;
+                }
+                drawTile('~', frame, TC_GRAY_FG, TC_DEFAULT_BG);
+                continue;
+            }
+
             char content = tile->getAPCost() ? '.' : '@';
+            if (content == '@') {
+                known_impassable_tiles.insert(Position{x, y});
+            }
 
             std::string fg_color = TC_DEFAULT_FG;
             Robot *tile_robot = tile->getStandingRobot();
@@ -65,15 +79,26 @@ void OutputSys::drawFieldNormal() {
 void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles) {
     moveCursorUp(field_height_);
 
+    std::unordered_set<Position> *visable_tiles = findAllVisableTiles();
+
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {
             Tile *tile = field_->getTile(x, y);
 
             char frame = getFrameChar(Position{x, y});
+
+            if (!visable_tiles->contains(Position{x, y})) {
+                if (known_impassable_tiles.contains(Position{x, y})) {
+                    drawTile('@', frame, TC_GRAY_FG, TC_DEFAULT_BG);
+                    continue;
+                }
+                drawTile('~', frame, TC_GRAY_FG, TC_DEFAULT_BG);
+                continue;
+            }
+
             char content = tile->getAPCost() ? '.' : '@';
             if (content == '@') {
-                drawTile(content, frame, TC_DEFAULT_FG, TC_DEFAULT_BG);
-                continue;
+                known_impassable_tiles.insert(Position{x, y});
             }
 
             std::string fg_color = TC_DEFAULT_FG;
@@ -112,12 +137,27 @@ void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted
 void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles) {
     moveCursorUp(field_height_);
 
+    std::unordered_set<Position> *visable_tiles = findAllVisableTiles();
+
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {
             Tile *tile = field_->getTile(x, y);
 
             char frame = getFrameChar(Position{x, y});
+
+            if (!visable_tiles->contains(Position{x, y})) {
+                if (known_impassable_tiles.contains(Position{x, y})) {
+                    drawTile('@', frame, TC_GRAY_FG, TC_DEFAULT_BG);
+                    continue;
+                }
+                drawTile('~', frame, TC_GRAY_FG, TC_DEFAULT_BG);
+                continue;
+            }
+
             char content = tile->getAPCost() ? '.' : '@';
+            if (content == '@') {
+                known_impassable_tiles.insert(Position{x, y});
+            }
 
             std::string fg_color = TC_DEFAULT_FG;
             std::string bg_color = TC_DEFAULT_BG;
@@ -164,6 +204,20 @@ char OutputSys::getFrameChar(Position pos) {
         return '[';
     }
     return ' ';
+}
+
+std::unordered_set<Position> * OutputSys::findAllVisableTiles() {
+    std::unordered_set<Position> *visable_tiles = new std::unordered_set<Position>;
+    std::vector<Robot*> *ally_robots = field_->getAllAllyRobots();
+
+    for (int i = 0; i < ally_robots->size(); i++) {
+        Robot *robot = (*ally_robots)[i];
+        std::unordered_set<Position> *robot_visable_tiles =
+            field_->findAllTilesInRange(field_->getRobotPosition(robot), robot->getVisualRange());
+        visable_tiles->merge(*robot_visable_tiles);
+        delete robot_visable_tiles;
+    }
+    return visable_tiles;
 }
 
 void OutputSys::hideCursor() {

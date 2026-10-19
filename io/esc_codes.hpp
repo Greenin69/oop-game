@@ -32,6 +32,7 @@
 #define TC_GREEN_FG "\033[32m"
 #define TC_YELLOW_FG "\033[33m"
 #define TC_BLUE_FG "\033[34m"
+#define TC_GRAY_FG "\033[90m"
 #define TC_DEFAULT_FG "\033[39m"
 
 
