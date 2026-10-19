@@ -16,6 +16,7 @@ enum class Key {
     turn_end
 };
 
+
 class InputSys {
 public:
     Key readKey();

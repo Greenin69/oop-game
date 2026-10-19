@@ -141,6 +141,3 @@ void Robot::heal(Robot *target) {
     spendAP(RB_DEFAULT_ATTACK_COST);
 }
 
-
-void Robot::checkParametrs() {
-}

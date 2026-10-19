@@ -1,7 +1,7 @@
 #ifndef CURSOR_HOG
 #define CURSOR_HOG
 
-#include "Field.hpp"
+#include "Position.hpp"
 
 enum class Direction {
     up,

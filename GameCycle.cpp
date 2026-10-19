@@ -1,3 +1,4 @@
+#include <iostream>
 #include "GameCycle.hpp"
 
 
@@ -8,11 +9,13 @@ GameCycle::GameCycle(Field *field, Cursor *cursor): field_(field), cursor_(curso
     turn_ = 1;
 }
 
+
 GameCycle::~GameCycle() {
     delete io_;
     delete rc_;
     delete current_state_;
 }
+
 
 void GameCycle::changeState(GameplayState *new_state) {
     current_state_->onExit();
@@ -22,13 +25,16 @@ void GameCycle::changeState(GameplayState *new_state) {
     current_state_->onEnter();
 }
 
+
 Key GameCycle::readKey() {
     return io_->input_->readKey();
 }
 
+
 void GameCycle::render() {
     current_state_->draw();
 }
+
 
 void GameCycle::run() {
     render();
@@ -56,10 +62,17 @@ void GameCycle::run() {
         
         if (endLevelConditions(&victory)) {
             game_running = false;
-            io_->output_->levelFinishedMessage(victory);
+
+            if (victory) {
+                std::cout << "Level cleard\n";
+            } else {
+                std::cout << "You've lost\n";
+            }
         }
+
     }
 }
+
 
 bool GameCycle::endLevelConditions(bool *victory) {
     std::vector<Robot*> *robots = field_->getAllEnemyRobots();
@@ -68,18 +81,19 @@ bool GameCycle::endLevelConditions(bool *victory) {
         *victory = true;
         return true;
     }
-    
     delete robots;
+
     robots = field_->getAllAllyRobots();
     if (robots->empty()) {
         delete robots;
         *victory = false;
         return true;
     }
-
     delete robots;
+
     return false;
 }
+
 
 void GameCycle::endTurn() {
     rc_->makeAllyRobotsMoves();

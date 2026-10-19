@@ -1,6 +1,7 @@
 #ifndef ROBOT_HOG
 #define ROBOT_HOG
 
+
 #define RB_DEFAULT_NEXT_LVL_EXP 100
 
 #define RB_DEFAULT_HP 100
@@ -14,6 +15,7 @@
 
 #define RB_EXP_ON_DEATH 50
 #define RB_LVLUP_BONUS 1.2
+
 
 enum class Affiliation {
     player,
@@ -71,8 +73,6 @@ public:
     void recieveHeal(int income_heal);
     void heal(Robot *target);
 
-private:
-    void checkParametrs();
 };
 
 #endif

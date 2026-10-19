@@ -1,6 +1,8 @@
 #ifndef POSITION_HOG
 #define POSITION_HOG
 
+#include <string>
+
 
 struct Position {
     int x;

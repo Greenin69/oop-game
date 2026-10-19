@@ -2,7 +2,7 @@
 
 MAKEFILE="Makefile"
 CC="g++"
-CFLAGS="-Wall"
+CFLAGS="-Wall -Wextra"
 TARGET_NAME="game"
 OBJ_DIR="obj"
 

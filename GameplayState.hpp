@@ -3,7 +3,7 @@
 
 #include "io/IOCore.hpp"
 
-class GameCycle;  // contains Field and Cursor
+class GameCycle;
 
 
 class GameplayState {
@@ -37,12 +37,14 @@ private:
 
 public:
     MoveState(GameCycle *context, Robot *robot);
+    ~MoveState();
 
     void onEnter() override;
     void onExit() override;
     void handleInput(Key key) override;
     void draw() override;
 };
+
 
 class AttackState: public GameplayState {
 private:
@@ -51,6 +53,7 @@ private:
 
 public:
     AttackState(GameCycle *gc, Robot *robot);
+    ~AttackState();
 
     void onEnter() override;
     void onExit() override;

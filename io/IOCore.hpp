@@ -7,6 +7,7 @@
 #include "OutputSys.hpp"
 #include "InfoOutput.hpp"
 
+
 class IOCore {
 private:
     termios *input_og_settings_;

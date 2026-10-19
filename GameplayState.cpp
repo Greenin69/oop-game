@@ -1,6 +1,7 @@
 #include "GameplayState.hpp"
 #include "GameCycle.hpp"
 
+
 // Noraml State
 
 void NormalState::handleInput(Key key) {
@@ -40,18 +41,30 @@ void NormalState::draw() {
 }
 
 
+
 // Move State
 
 
 MoveState::MoveState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
 
+
+MoveState::~MoveState() {
+    if (available_tiles_) {
+        delete available_tiles_;
+    }
+}
+
+
 void MoveState::onEnter() {
     available_tiles_ = context_->field_->findValidMoves(selected_robot_);
 }
 
+
 void MoveState::onExit() {
     delete available_tiles_;
+    available_tiles_ = nullptr;
 }
+
 
 void MoveState::handleInput(Key key) {
     switch (key) {
@@ -88,6 +101,7 @@ void MoveState::handleInput(Key key) {
     }
 }
 
+
 void MoveState::draw() {
     std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
 
@@ -98,19 +112,30 @@ void MoveState::draw() {
 }
 
 
+
 // Attack state
 
 
-
 AttackState::AttackState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
+
+
+AttackState::~AttackState() {
+    if (available_tiles_) {
+        delete available_tiles_;
+    }
+}
+
 
 void AttackState::onEnter() {
     available_tiles_ = context_->field_->findAllTilesInRange(context_->field_->getRobotPosition(selected_robot_), selected_robot_->getAttackRange());
 }
 
+
 void AttackState::onExit() {
     delete available_tiles_;
+    available_tiles_ = nullptr;
 }
+
 
 void AttackState::handleInput(Key key) {
     switch (key) {
@@ -151,6 +176,7 @@ void AttackState::handleInput(Key key) {
             break;
     }
 }
+
 
 void AttackState::draw() {
     std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();

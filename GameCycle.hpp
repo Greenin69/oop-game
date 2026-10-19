@@ -1,13 +1,12 @@
 #ifndef GAMECYCLE_HOG
 #define GAMECYCLE_HOG
 
-#include <memory>
-
-#include "GameplayState.hpp"
-#include "RobotControl.hpp"
 #include "Field.hpp"
 #include "Cursor.hpp"
 #include "io/IOCore.hpp"
+#include "GameplayState.hpp"
+#include "RobotControl.hpp"
+
 
 class GameCycle {
 private:

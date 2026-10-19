@@ -1,6 +1,5 @@
 #include <termios.h>
 #include <unistd.h>
-#include <cstdio>
 
 #include "IOCore.hpp"
 
@@ -15,6 +14,7 @@ IOCore::IOCore(Field *field, Cursor *cursor) {
     output_ = new OutputSys(field, cursor);
     info_out_ = new InfoOutput(field, cursor);
 }
+
 
 IOCore::~IOCore() {
     restoreOriginalSettings();
@@ -36,13 +36,17 @@ void IOCore::saveOriginalSettings() {
     tcgetattr(STDOUT_FILENO, output_og_settings_);
 }
 
+
 void IOCore::restoreOriginalSettings() {
     tcsetattr(STDIN_FILENO, TCSANOW, input_og_settings_);
     tcsetattr(STDOUT_FILENO, TCSANOW, output_og_settings_);
 }
 
+
 void IOCore::setGameSettings() {
-    termios game_settings = *input_og_settings_;
+    termios game_settings;
+    tcgetattr(STDIN_FILENO, &game_settings);
+
     game_settings.c_lflag &= ~ICANON;
     game_settings.c_lflag &= ~ECHO;
 //    game_settings.c_cc[VMIN] = 0;

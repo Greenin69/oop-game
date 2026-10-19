@@ -6,6 +6,7 @@
 
 InfoOutput::InfoOutput(Field *field, Cursor *cursor): OutputSys::OutputSys(field, cursor, false) {}
 
+
 void InfoOutput::printTileInfo(Position pos, std::unordered_set<Position> *visable_tiles) {
     clearInfoScreen();
 
@@ -136,6 +137,7 @@ void InfoOutput::clearInfoScreen() {
 
     restoreCursorPosition();
 }
+
 
 void InfoOutput::takeNextLine() {
     moveCursorDown(1);
