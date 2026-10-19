@@ -31,8 +31,12 @@ void NormalState::handleInput(Key key) {
 
 
 void NormalState::draw() {
-    context_->io_->output_->drawFieldNormal();
-    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition());
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldNormal(visable_tiles);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+
+    delete visable_tiles;
 }
 
 
@@ -85,8 +89,12 @@ void MoveState::handleInput(Key key) {
 }
 
 void MoveState::draw() {
-    context_->io_->output_->drawFieldMovement(available_tiles_);
-    context_->io_->info_out_->printMoveTileInfo(available_tiles_, context_->cursor_->getPosition(), selected_robot_->getAvailableAP());
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldMovement(available_tiles_, visable_tiles);
+    context_->io_->info_out_->printMoveTileInfo(available_tiles_, context_->cursor_->getPosition(), selected_robot_->getAvailableAP(), visable_tiles);
+
+    delete visable_tiles;
 }
 
 
@@ -145,7 +153,11 @@ void AttackState::handleInput(Key key) {
 }
 
 void AttackState::draw() {
-    context_->io_->output_->drawFieldAttack(available_tiles_);
-    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition());
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+
+    delete visable_tiles;
 }
 

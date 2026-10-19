@@ -10,9 +10,9 @@ class InfoOutput: protected OutputSys{
 public:
     InfoOutput(Field *field, Cursor *cursor);
 
-    void printTileInfo(Position pos);
+    void printTileInfo(Position pos, std::unordered_set<Position> *visable_tiles);
     void printRobotInfo(Robot *robot);
-    void printMoveTileInfo(std::unordered_map<Position, int> *highlighted_tiles, Position pos, int robot_ap);
+    void printMoveTileInfo(std::unordered_map<Position, int> *highlighted_tiles, Position pos, int robot_ap, std::unordered_set<Position> *visable_tiles);
 
 private:
     void clearInfoScreen();

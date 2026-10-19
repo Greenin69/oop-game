@@ -23,17 +23,15 @@ public:
     OutputSys(Field *field, Cursor *cursor, bool reserve_lines = true);
     ~OutputSys();
 
-    void drawFieldNormal();
-    void drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles);
-    void drawFieldAttack(std::unordered_set<Position> *highlighted_tiles);
+    void drawFieldNormal(std::unordered_set<Position> *visable_tiles);
+    void drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles, std::unordered_set<Position> *visable_tiles);
+    void drawFieldAttack(std::unordered_set<Position> *highlighted_tiles, std::unordered_set<Position> *visable_tiles);
 
     void updateTurnCounter(int turn);
 
 private:
     void drawTile(char content, char o_frame, std::string fg_color, std::string bg_color);
     char getFrameChar(Position pos);
-
-    std::unordered_set<Position> * findAllVisableTiles();
 
     void hideCursor();
     void showCursor();

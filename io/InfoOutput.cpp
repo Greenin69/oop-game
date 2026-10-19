@@ -6,11 +6,17 @@
 
 InfoOutput::InfoOutput(Field *field, Cursor *cursor): OutputSys::OutputSys(field, cursor, false) {}
 
-void InfoOutput::printTileInfo(Position pos) {
+void InfoOutput::printTileInfo(Position pos, std::unordered_set<Position> *visable_tiles) {
     clearInfoScreen();
 
     moveCursorUp(field_height_);
     moveCursorToColumn(field_width_ * 3 + 1);
+
+    if (!visable_tiles->contains(pos)) {
+        std::cout << "Unseen";
+        restoreCursorPosition();
+        return;
+    }
 
     Tile *tile = field_->getTile(pos);
 
@@ -75,11 +81,17 @@ void InfoOutput::printRobotInfo(Robot *robot) {
 }
 
 
-void InfoOutput::printMoveTileInfo(std::unordered_map<Position, int> *highlighted_tiles, Position pos, int robot_ap) {
+void InfoOutput::printMoveTileInfo(std::unordered_map<Position, int> *highlighted_tiles, Position pos, int robot_ap, std::unordered_set<Position> *visable_tiles) {
     clearInfoScreen();
 
     moveCursorUp(field_height_);
     moveCursorToColumn(field_width_ * 3 + 1);
+
+    if (!visable_tiles->contains(pos)) {
+        std::cout << "Unseen";
+        restoreCursorPosition();
+        return;
+    }
 
     Tile *tile = field_->getTile(pos);
 

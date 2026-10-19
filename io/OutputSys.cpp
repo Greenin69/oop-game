@@ -33,10 +33,8 @@ void OutputSys::updateTurnCounter(int turn) {
 }
 
 
-void OutputSys::drawFieldNormal() {
+void OutputSys::drawFieldNormal(std::unordered_set<Position> *visable_tiles) {
     moveCursorUp(field_height_);
-
-    std::unordered_set<Position> *visable_tiles = findAllVisableTiles();
 
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {
@@ -76,10 +74,8 @@ void OutputSys::drawFieldNormal() {
 //    restoreCursorPosition();
 }
 
-void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles) {
+void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles, std::unordered_set<Position> *visable_tiles) {
     moveCursorUp(field_height_);
-
-    std::unordered_set<Position> *visable_tiles = findAllVisableTiles();
 
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {
@@ -134,10 +130,8 @@ void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted
 //    restoreCursorPosition();
 }
 
-void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles) {
+void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles, std::unordered_set<Position> *visable_tiles) {
     moveCursorUp(field_height_);
-
-    std::unordered_set<Position> *visable_tiles = findAllVisableTiles();
 
     for (int y = 0; y < field_height_; y++) {
         for (int x = 0; x < field_width_; x++) {
@@ -206,19 +200,6 @@ char OutputSys::getFrameChar(Position pos) {
     return ' ';
 }
 
-std::unordered_set<Position> * OutputSys::findAllVisableTiles() {
-    std::unordered_set<Position> *visable_tiles = new std::unordered_set<Position>;
-    std::vector<Robot*> *ally_robots = field_->getAllAllyRobots();
-
-    for (int i = 0; i < ally_robots->size(); i++) {
-        Robot *robot = (*ally_robots)[i];
-        std::unordered_set<Position> *robot_visable_tiles =
-            field_->findAllTilesInRange(field_->getRobotPosition(robot), robot->getVisualRange());
-        visable_tiles->merge(*robot_visable_tiles);
-        delete robot_visable_tiles;
-    }
-    return visable_tiles;
-}
 
 void OutputSys::hideCursor() {
     std::cout << TC_HIDEC;

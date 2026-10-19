@@ -60,6 +60,7 @@ public:
 
     std::unordered_map<Position, int> * findValidMoves(Robot *robot);
     std::unordered_set<Position> * findAllTilesInRange(Position pos, int range);
+    std::unordered_set<Position> * findAllVisableTiles();
 
     std::vector<Robot*> * getAllAllyRobots();
     std::vector<Robot*> * getAllEnemyRobots();
