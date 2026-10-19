@@ -3,6 +3,7 @@
 
 #include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
 #include "Tile.hpp"
 #include "Robot.hpp"
@@ -55,10 +56,13 @@ public:
     void robotAttack(Robot *attacker, Robot *victim);
     void robotHeal(Robot *healer, Robot *patient);
 
+    void restoreRobotsAP();
+
     std::unordered_map<Position, int> * findValidMoves(Robot *robot);
     std::unordered_set<Position> * findAllTilesInRange(Position pos, int range);
 
-    void restoreRobotsAP();
+    std::vector<Robot*> * getAllAllyRobots();
+    std::vector<Robot*> * getAllEnemyRobots();
 };
 
 #endif

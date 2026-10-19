@@ -113,6 +113,14 @@ void Field::robotHeal(Robot *healer, Robot *patient) {
 }
 
 
+void Field::restoreRobotsAP() {
+    for (auto iter = robots_on_field_.begin(); iter != robots_on_field_.end(); iter++) {
+        Robot *robot = iter->first;
+        robot->restoreAP();
+    }
+}
+
+
 std::unordered_map<Position, int> * Field::findValidMoves(Robot *robot) {
     if (!robot) return nullptr;
 
@@ -218,10 +226,29 @@ std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int rang
 }
 
 
-void Field::restoreRobotsAP() {
-    for (auto iter = robots_on_field_.begin(); iter != robots_on_field_.end(); iter++) {
-        Robot *robot = iter->first;
-        robot->restoreAP();
+std::vector<Robot*> * Field::getAllAllyRobots() {
+    std::vector<Robot*> *ally_robots = new std::vector<Robot*>;
+
+    for (auto it = robots_on_field_.begin(); it != robots_on_field_.end(); it++) {
+        Robot *robot = it->first;
+        if (robot->getAffiliation() == Affiliation::player || robot->getAffiliation() == Affiliation::ally) {
+            ally_robots->push_back(robot);
+        }
     }
+
+    return ally_robots;
 }
 
+
+std::vector<Robot*> * Field::getAllEnemyRobots() {
+    std::vector<Robot*> *enemy_robots = new std::vector<Robot*>;
+
+    for (auto it = robots_on_field_.begin(); it != robots_on_field_.end(); it++) {
+        Robot *robot = it->first;
+        if (robot->getAffiliation() == Affiliation::enemy) {
+            enemy_robots->push_back(robot);
+        }
+    }
+
+    return enemy_robots;
+}
