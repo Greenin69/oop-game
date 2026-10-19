@@ -13,11 +13,11 @@ enum class Direction {
 
 class Cursor {
 private:
-    int x_;
-    int y_;
-
     int field_width_;
     int field_height_;
+
+    int x_;
+    int y_;
 
 public:
     Cursor(int field_width, int field_height, int x = 0, int y = 0);

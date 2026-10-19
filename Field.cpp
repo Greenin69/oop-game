@@ -230,7 +230,7 @@ std::unordered_set<Position> * Field::findAllVisableTiles() {
     std::unordered_set<Position> *visable_tiles = new std::unordered_set<Position>;
     std::vector<Robot*> *ally_robots = getAllAllyRobots();
 
-    for (int i = 0; i < ally_robots->size(); i++) {
+    for (size_t i = 0; i < ally_robots->size(); i++) {
         Robot *robot = (*ally_robots)[i];
         std::unordered_set<Position> *robot_visable_tiles =
             findAllTilesInRange(getRobotPosition(robot), robot->getVisualRange());

@@ -8,7 +8,7 @@ RobotControl::RobotControl(Field *field): field_(field) {}
 void RobotControl::makeAllyRobotsMoves() {
     std::vector<Robot*> *robots = field_->getAllAllyRobots();
 
-    for (int i = 0; i < robots->size(); i++) {
+    for (size_t i = 0; i < robots->size(); i++) {
         Robot *robot = (*robots)[i];
         if (robot->getAffiliation() == Affiliation::player) {
             continue;
@@ -26,10 +26,15 @@ void RobotControl::makeAllyRobotsMoves() {
 void RobotControl::makeEnemyRobotsMoves() {
     std::vector<Robot*> *robots = field_->getAllEnemyRobots();
 
-    for (int i = 0; i < robots->size(); i++) {
+    for (size_t i = 0; i < robots->size(); i++) {
+
         Robot *robot = (*robots)[i];
 
         moveRobotToRandomTile(robot);
+
+        if (rand() % 2 == 0) {
+            attackRandomEnemy(robot);
+        }
     }
 
     delete robots;
@@ -39,7 +44,7 @@ void RobotControl::makeEnemyRobotsMoves() {
 void RobotControl::moveRobotToRandomTile(Robot *robot) {
     std::unordered_map<Position, int> *valid_moves = field_->findValidMoves(robot);
     auto it = valid_moves->begin();
-    for (int i = 0; i < rand() % valid_moves->size(); i++) {
+    for (size_t i = 0; i < rand() % valid_moves->size(); i++) {
         it++;
     }
     field_->moveRobot(robot, it->first, it->second);
@@ -65,7 +70,15 @@ void RobotControl::attackRandomEnemy(Robot *robot) {
                 field_->robotAttack(robot, victim);
                 break;
             }
+            else if (robot_af == Affiliation::ally && victim->getAffiliation() == Affiliation::player) {
+                field_->robotHeal(robot, victim);
+                break;
+            }
             else if (robot_af == Affiliation::enemy && victim->getAffiliation() == Affiliation::ally) {
+                field_->robotAttack(robot, victim);
+                break;
+            }
+            else if (robot_af == Affiliation::enemy && victim->getAffiliation() == Affiliation::player) {
                 field_->robotAttack(robot, victim);
                 break;
             }

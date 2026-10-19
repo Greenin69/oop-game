@@ -33,6 +33,7 @@ void OutputSys::updateTurnCounter(int turn) {
 }
 
 void OutputSys::levelFinishedMessage(bool victory) {
+    restoreCursorPosition();
     if (victory) {
         std::cout << "Level cleard";
         moveCursorDown(1);
