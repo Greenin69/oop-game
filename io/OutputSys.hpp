@@ -28,6 +28,7 @@ public:
     void drawFieldAttack(std::unordered_set<Position> *highlighted_tiles, std::unordered_set<Position> *visable_tiles);
 
     void updateTurnCounter(int turn);
+    void levelFinishedMessage(bool victory);
 
 private:
     void drawTile(char content, char o_frame, std::string fg_color, std::string bg_color);

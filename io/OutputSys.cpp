@@ -32,6 +32,15 @@ void OutputSys::updateTurnCounter(int turn) {
     restoreCursorPosition();
 }
 
+void OutputSys::levelFinishedMessage(bool victory) {
+    if (victory) {
+        std::cout << "Level cleard";
+        moveCursorDown(1);
+    } else {
+        std::cout << "You've lost";
+        moveCursorDown(1);
+    }
+}
 
 void OutputSys::drawFieldNormal(std::unordered_set<Position> *visable_tiles) {
     moveCursorUp(field_height_);

@@ -1,13 +1,15 @@
 #include "GameCycle.hpp"
 
 
-GameCycle::GameCycle(Field *field, Cursor *cursor): field_(field), cursor_(cursor) {
+GameCycle::GameCycle(Field *field, Cursor *cursor): field_(field), cursor_(cursor){
+    rc_ = new RobotControl(field_);
     io_ = new IOCore(field_, cursor_);
     current_state_ = std::make_unique<NormalState>(this);
     turn_ = 1;
 }
 
 GameCycle::~GameCycle() {
+    delete rc_;
     delete io_;
 }
 
@@ -29,9 +31,9 @@ void GameCycle::run() {
     render();
     io_->output_->updateTurnCounter(turn_);
 
+    bool victory = false;
     bool game_running = true;
     while (game_running) {
-
         Key pressed_key = readKey();
 
         switch (pressed_key) {
@@ -46,15 +48,39 @@ void GameCycle::run() {
                 break;
         }
 
-
         render();
+        
+        if (endLevelConditions(&victory)) {
+            game_running = false;
+            io_->output_->levelFinishedMessage(victory);
+        }
     }
 }
 
-bool GameCycle::checkEndTurn() {
+bool GameCycle::endLevelConditions(bool *victory) {
+    std::vector<Robot*> *robots = field_->getAllEnemyRobots();
+    if (robots->empty()) {
+        delete robots;
+        *victory = true;
+        return true;
+    }
+    
+    delete robots;
+    robots = field_->getAllAllyRobots();
+    if (robots->empty()) {
+        delete robots;
+        *victory = false;
+        return true;
+    }
+
+    delete robots;
+    return false;
 }
 
 void GameCycle::endTurn() {
+    rc_->makeAllyRobotsMoves();
+    rc_->makeEnemyRobotsMoves();
+
     field_->restoreRobotsAP();
     io_->output_->updateTurnCounter(++turn_);
 }
