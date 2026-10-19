@@ -2,20 +2,23 @@
 
 
 GameCycle::GameCycle(Field *field, Cursor *cursor): field_(field), cursor_(cursor){
-    rc_ = new RobotControl(field_);
     io_ = new IOCore(field_, cursor_);
-    current_state_ = std::make_unique<NormalState>(this);
+    rc_ = new RobotControl(field_);
+    current_state_ = new NormalState(this);
     turn_ = 1;
 }
 
 GameCycle::~GameCycle() {
-    delete rc_;
     delete io_;
+    delete rc_;
+    delete current_state_;
 }
 
-void GameCycle::changeState(std::unique_ptr<GameplayState> new_state) {
+void GameCycle::changeState(GameplayState *new_state) {
     current_state_->onExit();
-    current_state_ = std::move(new_state);
+    delete current_state_;
+
+    current_state_ = new_state;
     current_state_->onEnter();
 }
 
@@ -41,6 +44,7 @@ void GameCycle::run() {
                 game_running = false;
                 break;
             case Key::turn_end:
+                changeState(new NormalState(this));
                 endTurn();
                 break;
             default:

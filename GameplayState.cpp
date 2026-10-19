@@ -21,7 +21,7 @@ void NormalState::handleInput(Key key) {
         case Key::select:
             Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
             if (robot && robot->getAffiliation() == Affiliation::player) {
-                context_->changeState(std::make_unique<MoveState>(context_, robot));
+                context_->changeState(new MoveState(context_, robot));
                 return;
             }
             break;
@@ -69,19 +69,19 @@ void MoveState::handleInput(Key key) {
             break;
 
         case Key::cancel:
-            context_->changeState(std::make_unique<NormalState>(context_));
+            context_->changeState(new NormalState(context_));
             return;
             break;
 
         case Key::select:
             Position cursor_pos = context_->cursor_->getPosition();
             if (context_->field_->getTile(cursor_pos)->getStandingRobot() == selected_robot_) {
-                context_->changeState(std::make_unique<AttackState>(context_, selected_robot_));
+                context_->changeState(new AttackState(context_, selected_robot_));
                 return;
             }
             if (available_tiles_->contains(cursor_pos)) {
                 context_->field_->moveRobot(selected_robot_, cursor_pos, (*available_tiles_)[cursor_pos]);
-                context_->changeState(std::make_unique<NormalState>(context_));
+                context_->changeState(new NormalState(context_));
                 return;
             }
             break;
@@ -128,7 +128,7 @@ void AttackState::handleInput(Key key) {
             break;
 
         case Key::cancel:
-            context_->changeState(std::make_unique<NormalState>(context_));
+            context_->changeState(new NormalState(context_));
             return;
             break;
 
@@ -136,16 +136,16 @@ void AttackState::handleInput(Key key) {
             Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
             if (robot && robot->getAffiliation() == Affiliation::enemy) {
                 context_->field_->robotAttack(selected_robot_, robot);
-                context_->changeState(std::make_unique<NormalState>(context_));
+                context_->changeState(new NormalState(context_));
                 return;
             }
             else if (robot && robot->getAffiliation() == Affiliation::ally) {
                 context_->field_->robotHeal(selected_robot_, robot);
-                context_->changeState(std::make_unique<NormalState>(context_));
+                context_->changeState(new NormalState(context_));
                 return;
             }
             else if (robot && robot->getAffiliation() == Affiliation::player) {
-                context_->changeState(std::make_unique<NormalState>(context_));
+                context_->changeState(new NormalState(context_));
                 return;
             }
             break;

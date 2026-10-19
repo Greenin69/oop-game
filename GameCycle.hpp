@@ -11,7 +11,7 @@
 
 class GameCycle {
 private:
-    std::unique_ptr<GameplayState> current_state_;
+    GameplayState *current_state_;
     int turn_;
 
 public:
@@ -23,7 +23,7 @@ public:
     GameCycle(Field *field, Cursor *cursor);
     ~GameCycle();
 
-    void changeState(std::unique_ptr<GameplayState> new_state);
+    void changeState(GameplayState *new_state);
     Key readKey();
 
     void render();

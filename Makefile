@@ -1,5 +1,5 @@
 CC = g++
-CFLAGS = -Wall
+CFLAGS = -Wall -Wextra
 TARGET = game
 OBJ_DIR = obj
 OBJECTS = $(OBJ_DIR)/InputSys.o $(OBJ_DIR)/IOCore.o $(OBJ_DIR)/InfoOutput.o $(OBJ_DIR)/OutputSys.o $(OBJ_DIR)/Tile.o $(OBJ_DIR)/Cursor.o $(OBJ_DIR)/Robot.o $(OBJ_DIR)/Field.o $(OBJ_DIR)/GameCycle.o $(OBJ_DIR)/GameplayState.o $(OBJ_DIR)/main.o $(OBJ_DIR)/RobotControl.o 

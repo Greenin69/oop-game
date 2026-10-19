@@ -1,8 +1,6 @@
 #ifndef GAMEPLAYSTATE_HOG
 #define GAMEPLAYSTATE_HOG
 
-#include <memory>
-
 #include "io/IOCore.hpp"
 
 class GameCycle;  // contains Field and Cursor
