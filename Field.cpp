@@ -190,7 +190,7 @@ struct std::hash<PosRange> {
 
 
 std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int range) {
-    std::unordered_set<Position> * tiles_in_range = new std::unordered_set<Position>;
+    std::unordered_set<Position> *tiles_in_range = new std::unordered_set<Position>;
 
     std::queue<PosRange> queue;
     queue.push(PosRange{pos, 0});
