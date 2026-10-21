@@ -12,7 +12,7 @@ protected:
 
 public:
     GameplayState(GameCycle *context): context_(context) {}
-    virtual ~GameplayState() = default;
+    virtual ~GameplayState() {};
 
     virtual void onEnter() {}
     virtual void onExit() {}
