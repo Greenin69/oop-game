@@ -62,6 +62,8 @@ void Field::spawnRobot(Robot *robot, Position pos) {
 
 
 void Field::removeRobot(Robot *robot) {
+    if (!robot) return;
+
     Position pos = getRobotPosition(robot);
     if (pos.x != -1) {
         Tile *tile = getTile(pos);
