@@ -12,15 +12,15 @@
 
 class Field {
 private:
-    int height_;
     int width_;
+    int height_;
 
     Tile **field_;
 
     std::unordered_map<Robot*, Position> robots_on_field_;
 
 public:
-    Field(int height, int width);
+    Field(int width, int height);
     ~Field();
 
     int getHeight();

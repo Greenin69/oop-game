@@ -4,7 +4,7 @@
 #include "Field.hpp"
 
 
-Field::Field(int height, int width): height_(height), width_(width) {
+Field::Field(int width, int height): width_(width), height_(height) {
     if (height_ < 10 || width_ < 10) {
         throw std::range_error("Minimal size of field: 10x10");
     }

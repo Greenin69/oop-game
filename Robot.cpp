@@ -87,7 +87,7 @@ void Robot::giveEXP(Robot *reciever) {
 
 void Robot::recieveEXP(int exp) {
     exp_ += exp;
-    if (exp_ >= next_lvl_exp_) {
+    while (exp_ >= next_lvl_exp_) {
         lvlUp();
     }
 }
