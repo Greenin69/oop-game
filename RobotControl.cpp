@@ -6,7 +6,8 @@ RobotControl::RobotControl(Field *field): field_(field) {}
 
 
 void RobotControl::makeAllyRobotsMoves() {
-    std::vector<Robot*> *robots = field_->getAllAllyRobots();
+    std::vector<Affiliation> aff = {Affiliation::ally};
+    std::vector<Robot*> *robots = field_->getVectorOfRobots(&aff);
 
     for (size_t i = 0; i < robots->size(); i++) {
         Robot *robot = (*robots)[i];
@@ -24,7 +25,8 @@ void RobotControl::makeAllyRobotsMoves() {
 
 
 void RobotControl::makeEnemyRobotsMoves() {
-    std::vector<Robot*> *robots = field_->getAllEnemyRobots();
+    std::vector<Affiliation> aff = {Affiliation::enemy};
+    std::vector<Robot*> *robots = field_->getVectorOfRobots(&aff);
 
     for (size_t i = 0; i < robots->size(); i++) {
 

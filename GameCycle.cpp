@@ -75,18 +75,21 @@ void GameCycle::run() {
 
 
 bool GameCycle::endLevelConditions(bool *victory) {
-    std::vector<Robot*> *robots = field_->getAllEnemyRobots();
+    std::vector<Affiliation> affs = {Affiliation::player};
+
+    std::vector<Robot*> *robots = field_->getVectorOfRobots(&affs);
     if (robots->empty()) {
         delete robots;
-        *victory = true;
+        *victory = false;
         return true;
     }
     delete robots;
 
-    robots = field_->getAllAllyRobots();
+    affs[0] = Affiliation::enemy;
+    robots = field_->getVectorOfRobots(&affs);
     if (robots->empty()) {
         delete robots;
-        *victory = false;
+        *victory = true;
         return true;
     }
     delete robots;

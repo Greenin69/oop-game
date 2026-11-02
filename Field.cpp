@@ -230,7 +230,9 @@ std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int rang
 
 std::unordered_set<Position> * Field::findAllVisableTiles() {
     std::unordered_set<Position> *visable_tiles = new std::unordered_set<Position>;
-    std::vector<Robot*> *ally_robots = getAllAllyRobots();
+
+    std::vector<Affiliation> affs = {Affiliation::player, Affiliation::ally};
+    std::vector<Robot*> *ally_robots = getVectorOfRobots(&affs);
 
     for (size_t i = 0; i < ally_robots->size(); i++) {
         Robot *robot = (*ally_robots)[i];
@@ -243,29 +245,19 @@ std::unordered_set<Position> * Field::findAllVisableTiles() {
 }
 
 
-std::vector<Robot*> * Field::getAllAllyRobots() {
-    std::vector<Robot*> *ally_robots = new std::vector<Robot*>;
+std::vector<Robot*> * Field::getVectorOfRobots(std::vector<Affiliation> *affs) {
+    std::vector<Robot*> *robots = new std::vector<Robot*>;
 
     for (auto it = robots_on_field_.begin(); it != robots_on_field_.end(); it++) {
         Robot *robot = it->first;
-        if (robot->getAffiliation() == Affiliation::player || robot->getAffiliation() == Affiliation::ally) {
-            ally_robots->push_back(robot);
+
+        for (size_t i = 0; i < affs->size(); i++) {
+            if (robot->getAffiliation() == (*affs)[i]) {
+                robots->push_back(robot);
+            }
         }
     }
 
-    return ally_robots;
+    return robots;
 }
 
-
-std::vector<Robot*> * Field::getAllEnemyRobots() {
-    std::vector<Robot*> *enemy_robots = new std::vector<Robot*>;
-
-    for (auto it = robots_on_field_.begin(); it != robots_on_field_.end(); it++) {
-        Robot *robot = it->first;
-        if (robot->getAffiliation() == Affiliation::enemy) {
-            enemy_robots->push_back(robot);
-        }
-    }
-
-    return enemy_robots;
-}

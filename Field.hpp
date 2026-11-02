@@ -44,8 +44,7 @@ public:
     std::unordered_set<Position> * findAllTilesInRange(Position pos, int range);
     std::unordered_set<Position> * findAllVisableTiles();
 
-    std::vector<Robot*> * getAllAllyRobots();
-    std::vector<Robot*> * getAllEnemyRobots();
+    std::vector<Robot*> * getVectorOfRobots(std::vector<Affiliation> *affs);
 };
 
 #endif
