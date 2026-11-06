@@ -46,6 +46,19 @@ void GameCycle::run() {
         Key pressed_key = readKey();
 
         switch (pressed_key) {
+            case Key::up:
+                cursor_->moveCursor(Direction::up);
+                break;
+            case Key::down:
+                cursor_->moveCursor(Direction::down);
+                break;
+            case Key::left:
+                cursor_->moveCursor(Direction::left);
+                break;
+            case Key::right:
+                cursor_->moveCursor(Direction::right);
+                break;
+
             case Key::quit:
                 game_running = false;
                 break;
@@ -53,6 +66,7 @@ void GameCycle::run() {
                 changeState(new NormalState(this));
                 endTurn();
                 break;
+
             default:
                 current_state_->handleInput(pressed_key);
                 break;

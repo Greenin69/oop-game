@@ -6,19 +6,6 @@
 
 void NormalState::handleInput(Key key) {
     switch (key) {
-        case Key::up:
-            context_->cursor_->moveCursor(Direction::up);
-            break;
-        case Key::down:
-            context_->cursor_->moveCursor(Direction::down);
-            break;
-        case Key::left:
-            context_->cursor_->moveCursor(Direction::left);
-            break;
-        case Key::right:
-            context_->cursor_->moveCursor(Direction::right);
-            break;
-
         case Key::select:
             Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
             if (robot && robot->getAffiliation() == Affiliation::player) {
@@ -68,19 +55,6 @@ void MoveState::onExit() {
 
 void MoveState::handleInput(Key key) {
     switch (key) {
-        case Key::up:
-            context_->cursor_->moveCursor(Direction::up);
-            break;
-        case Key::down:
-            context_->cursor_->moveCursor(Direction::down);
-            break;
-        case Key::left:
-            context_->cursor_->moveCursor(Direction::left);
-            break;
-        case Key::right:
-            context_->cursor_->moveCursor(Direction::right);
-            break;
-
         case Key::cancel:
             context_->changeState(new NormalState(context_));
             return;
@@ -139,19 +113,6 @@ void AttackState::onExit() {
 
 void AttackState::handleInput(Key key) {
     switch (key) {
-        case Key::up:
-            context_->cursor_->moveCursor(Direction::up);
-            break;
-        case Key::down:
-            context_->cursor_->moveCursor(Direction::down);
-            break;
-        case Key::left:
-            context_->cursor_->moveCursor(Direction::left);
-            break;
-        case Key::right:
-            context_->cursor_->moveCursor(Direction::right);
-            break;
-
         case Key::cancel:
             context_->changeState(new NormalState(context_));
             return;
