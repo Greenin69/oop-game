@@ -129,17 +129,35 @@ void Robot::lvlUp() {
 
 
 bool Robot::isDead() {
-    return !cur_hp_;
+    if (cur_hp_ <= 0) return true;
+    return false;
 }
 
 void Robot::recieveDamage(int income_damage) {
     if (income_damage < 0) {
         income_damage = 0;
     }
-    if (income_damage > cur_hp_) {
-        income_damage = cur_hp_;
+
+    Shield *shield = static_cast<Shield*>(getStatus(StatusId::shield));
+
+    int after_shield_damage = income_damage;
+
+    if (shield) {
+        after_shield_damage = income_damage - shield->getHP();
+        int shield_damage;
+
+        if (after_shield_damage <= 0) {
+            shield_damage = income_damage;
+            after_shield_damage = 0;
+        }
+        else {
+            shield_damage = shield->getHP();
+        }
+
+        shield->decreaseHP(shield_damage);
     }
-    cur_hp_ -= income_damage;
+
+    cur_hp_ -= after_shield_damage;
 }
 
 void Robot::attack(Robot *target) {
@@ -173,5 +191,51 @@ void Robot::linkSkillsToField(Field *field) {
         if (skills_[i]) {
             skills_[i]->linkField(field);
         }
+    }
+}
+
+
+void Robot::applyStatus(Status *status) {
+    if (!status) return;
+
+    status->apply(this);
+}
+
+
+void Robot::removeStatus(StatusId id) {
+    Status *status = getStatus(id);
+    if (status) {
+        status->remove();
+    }
+}
+
+
+Status * Robot::getStatus(StatusId id) {
+    for (size_t i = 0; i < statuses_.size(); i++) {
+        if (statuses_[i]->getId() == id) {
+            return statuses_[i];
+        }
+    }
+
+    return nullptr;
+}
+
+
+bool Robot::haveStatus(StatusId id) {
+    for (size_t i = 0; i < statuses_.size(); i++) {
+        if (statuses_[i]->getId() == id) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
+void Robot::endTurn() {
+    restoreAP();
+
+    for (size_t i = 0; i < statuses_.size(); i++) {
+        statuses_[i]->endTurnAction();
     }
 }

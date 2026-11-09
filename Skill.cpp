@@ -58,6 +58,7 @@ void AOEHit::use(std::unordered_set<Position> *attack_tiles) {
         Robot *target = field_->getTile(*it)->getStandingRobot();
         if (target && target->getAffiliation() == Affiliation::enemy) {
             target->recieveDamage(caster_->getDamage());
+            target->applyStatus(new Overload);
 
             if (target->isDead()) {
                 target->giveEXP(caster_);
@@ -127,6 +128,7 @@ void FarHit::use(Robot *target) {
 
     int res_damage = caster_->getDamage() * damage_mult_;
     target->recieveDamage(res_damage);
+    target->applyStatus(new Burn(2));
 
     if (target->isDead()) {
         target->giveEXP(caster_);
@@ -183,7 +185,12 @@ void SelfHeal::use() {
     }
 
     int res_heal = (caster_->getDamage() / 2) * heal_mult_;
+    int overheal = res_heal - (caster_->getMaxHP() - caster_->getCurrentHP());
+
     caster_->recieveHeal(res_heal);
+    if (overheal > 0) {
+        caster_->applyStatus(new Shield(overheal));
+    }
     caster_->spendAP(skill_cost_);
 }
 

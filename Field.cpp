@@ -119,7 +119,7 @@ void Field::robotHeal(Robot *healer, Robot *patient) {
 void Field::restoreRobotsAP() {
     for (auto iter = robots_on_field_.begin(); iter != robots_on_field_.end(); iter++) {
         Robot *robot = iter->first;
-        robot->restoreAP();
+        robot->endTurn();
     }
 }
 

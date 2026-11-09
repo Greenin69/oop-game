@@ -80,8 +80,39 @@ void InfoOutput::printRobotInfo(Robot *robot) {
 //    takeNextLine();
 
     std::cout << "Visual Range: " << robot->getVisualRange();
+    takeNextLine();
+
+    takeNextLine();
+    for (auto it = robot->statuses_.begin(); it != robot->statuses_.end(); it++) {
+        if (*it) {
+            printStatusInfo(*it);
+            takeNextLine();
+        }
+    }
 
     restoreCursorPosition();
+}
+
+
+void InfoOutput::printStatusInfo(Status *status) {
+    switch (status->getId()) {
+        case StatusId::slowdown:
+            std::cout << "Slowdown: " << status->getDuration() << " turns";
+            break;
+        case StatusId::overload:
+            std::cout << "Overload";
+            break;
+        case StatusId::burn: {
+            Burn *burn = static_cast<Burn*>(status);
+            std::cout << "Burn: " << burn->getDuration() << " turns (" << burn->getDamage() << " damage)";
+            break;
+        }
+        case StatusId::shield: {
+            Shield *shield = static_cast<Shield*>(status);
+            std::cout << "Shield: " << shield->getHP() << " hp";
+            break;
+        }
+    }
 }
 
 

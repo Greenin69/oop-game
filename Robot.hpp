@@ -2,6 +2,7 @@
 #define ROBOT_HOG
 
 #include <array>
+#include <vector>
 
 #define RB_DEFAULT_NEXT_LVL_EXP 100
 
@@ -24,7 +25,11 @@
 
 
 class Skill;
+class Status;
+enum class StatusId;
 class Field;
+
+#include "Status.hpp"
 
 
 enum class Affiliation {
@@ -56,6 +61,7 @@ private:
 
 public:
     std::array<Skill*, 4> skills_;
+    std::vector<Status*> statuses_;
 
     Robot(Affiliation affiliation, int level = 1);
 
@@ -89,6 +95,13 @@ public:
     void heal(Robot *target);
 
     void linkSkillsToField(Field *field);
+
+    void applyStatus(Status *status);
+    void removeStatus(StatusId id);
+    Status * getStatus(StatusId id);
+    bool haveStatus(StatusId id);
+
+    void endTurn();
 };
 
 #endif
