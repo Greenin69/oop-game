@@ -5,7 +5,7 @@
 
 
 Field::Field(int width, int height): width_(width), height_(height) {
-    if (height_ < 10 || width_ < 10) {
+    if (height_ < 15 || width_ < 15) {
         throw std::range_error("Minimal size of field: 10x10");
     }
     if (height_ > 35 || width_ > 35) {

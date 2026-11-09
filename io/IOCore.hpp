@@ -6,6 +6,7 @@
 #include "InputSys.hpp"
 #include "OutputSys.hpp"
 #include "InfoOutput.hpp"
+#include "SkillOutput.hpp"
 
 
 class IOCore {
@@ -17,6 +18,7 @@ public:
     InputSys *input_;
     OutputSys *output_;
     InfoOutput *info_out_;
+    SkillOutput *skill_out_;
 
     IOCore(Field *filed, Cursor *cursor);
     ~IOCore();

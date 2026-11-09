@@ -38,6 +38,7 @@ public:
     virtual SkillId getId() const = 0;
     virtual Robot * getCaster() = 0;
     virtual int getSkillCost() = 0;
+    virtual int getLevel() = 0;
 
     virtual void linkField(Field *field) = 0;
     virtual void upgrade() = 0;
@@ -59,6 +60,7 @@ public:
     SkillId getId() const override;
     Robot * getCaster() override;
     int getSkillCost() override;
+    int getLevel() override;
 
     int getRange();
 
@@ -84,6 +86,7 @@ public:
     SkillId getId() const override;
     Robot * getCaster() override;
     int getSkillCost() override;
+    int getLevel() override;
 
     int getRange();
 
@@ -107,6 +110,7 @@ public:
     SkillId getId() const override;
     Robot * getCaster() override;
     int getSkillCost() override;
+    int getLevel() override;
 
     void linkField(Field *field) override {}
     void upgrade() override;
@@ -129,6 +133,7 @@ public:
     SkillId getId() const override;
     Robot * getCaster() override;
     int getSkillCost() override;
+    int getLevel() override;
 
     int getRange();
 

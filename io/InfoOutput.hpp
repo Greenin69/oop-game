@@ -11,7 +11,7 @@
 #include "../Robot.hpp"
 
 
-class InfoOutput: protected OutputSys{
+class InfoOutput: protected OutputSys {
 public:
     InfoOutput(Field *field, Cursor *cursor);
 

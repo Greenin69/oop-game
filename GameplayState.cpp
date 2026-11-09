@@ -84,6 +84,7 @@ void MoveState::onEnter() {
 void MoveState::onExit() {
     delete available_tiles_;
     available_tiles_ = nullptr;
+    context_->io_->skill_out_->clearSkills();
 }
 
 
@@ -127,6 +128,7 @@ void MoveState::draw() {
 
     context_->io_->output_->drawFieldMovement(available_tiles_, visable_tiles);
     context_->io_->info_out_->printMoveTileInfo(available_tiles_, context_->cursor_->getPosition(), selected_robot_->getAvailableAP(), visable_tiles);
+    context_->io_->skill_out_->printSkills(selected_robot_);
 
     delete visable_tiles;
 }
@@ -154,6 +156,7 @@ void AttackState::onEnter() {
 void AttackState::onExit() {
     delete available_tiles_;
     available_tiles_ = nullptr;
+    context_->io_->skill_out_->clearSkills();
 }
 
 
@@ -206,6 +209,7 @@ void AttackState::draw() {
 
     context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles);
     context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+    context_->io_->skill_out_->printSkills(selected_robot_);
 
     delete visable_tiles;
 }
@@ -241,6 +245,7 @@ void AOEHitState::onEnter() {
 void AOEHitState::onExit() {
     delete available_tiles_;
     available_tiles_ = nullptr;
+    context_->io_->skill_out_->clearSkills();
 }
 
 
@@ -280,6 +285,7 @@ void AOEHitState::draw() {
 
     context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles);
     context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+    context_->io_->skill_out_->printSkills(selected_robot_, skill_num_);
 
     delete visable_tiles;
 }
@@ -315,6 +321,7 @@ void FarHitState::onEnter() {
 void FarHitState::onExit() {
     delete available_tiles_;
     available_tiles_ = nullptr;
+    context_->io_->skill_out_->clearSkills();
 }
 
 
@@ -358,6 +365,7 @@ void FarHitState::draw() {
 
     context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles);
     context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+    context_->io_->skill_out_->printSkills(selected_robot_, skill_num_);
 
     delete visable_tiles;
 }
@@ -382,7 +390,9 @@ void SelfHealState::onEnter() {
 }
 
 
-void SelfHealState::onExit() {}
+void SelfHealState::onExit() {
+    context_->io_->skill_out_->clearSkills();
+}
 
 
 void SelfHealState::handleInput(Key key) {
@@ -422,6 +432,7 @@ void SelfHealState::draw() {
 
     context_->io_->output_->drawFieldSelfHeal(selected_robot_, visable_tiles);
     context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+    context_->io_->skill_out_->printSkills(selected_robot_, skill_num_);
 
     delete visable_tiles;
 }
@@ -456,6 +467,7 @@ void TeleportationState::onEnter() {
 void TeleportationState::onExit() {
     delete available_tiles_;
     available_tiles_ = nullptr;
+    context_->io_->skill_out_->clearSkills();
 }
 
 
@@ -500,6 +512,7 @@ void TeleportationState::draw() {
 
     context_->io_->output_->drawFieldMovement(&available_tiles_map, visable_tiles);
     context_->io_->info_out_->printMoveTileInfo(&available_tiles_map, context_->cursor_->getPosition(), selected_robot_->getAvailableAP(), visable_tiles);
+    context_->io_->skill_out_->printSkills(selected_robot_, skill_num_);
 
     delete visable_tiles;
 }

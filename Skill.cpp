@@ -21,6 +21,10 @@ int AOEHit::getSkillCost() {
     return skill_cost_;
 }
 
+int AOEHit::getLevel() {
+    return level_;
+}
+
 int AOEHit::getRange() {
     return range_;
 }
@@ -78,6 +82,10 @@ int FarHit::getSkillCost() {
     return skill_cost_;
 }
 
+int FarHit::getLevel() {
+    return level_;
+}
+
 int FarHit::getRange() {
     return range_;
 }
@@ -131,6 +139,10 @@ int SelfHeal::getSkillCost() {
     return skill_cost_;
 }
 
+int SelfHeal::getLevel() {
+    return level_;
+}
+
 void SelfHeal::upgrade() {
     if (level_ < SK_MAX_LEVEL) {
         level_++;
@@ -167,6 +179,10 @@ Robot * Teleportation::getCaster() {
 
 int Teleportation::getSkillCost() {
     return skill_cost_;
+}
+
+int Teleportation::getLevel() {
+    return level_;
 }
 
 int Teleportation::getRange() {
