@@ -1,4 +1,5 @@
 #include "Robot.hpp"
+#include "Skill.hpp"
 
 
 Robot::Robot(Affiliation affiliation, int level): affiliation_(affiliation), level_(level) {
@@ -23,8 +24,20 @@ Robot::Robot(Affiliation affiliation, int level): affiliation_(affiliation), lev
     }
 
     attack_range_ = RB_DEFAULT_ATTACK_RANGE;
-
     visual_range_ = RB_DEFAULT_VISUAL_RANGE;
+
+    if (affiliation_ == Affiliation::player) {
+        skills_[RB_SKILL_1] = new AOEHit(this);
+        skills_[RB_SKILL_2] = new FarHit(this);
+        skills_[RB_SKILL_3] = new SelfHeal(this);
+        skills_[RB_SKILL_4] = new Teleportation(this);
+    }
+    else {
+        skills_[RB_SKILL_1] = new SelfHeal(this);
+        skills_[RB_SKILL_2] = new Teleportation(this);
+        skills_[RB_SKILL_3] = nullptr;
+        skills_[RB_SKILL_4] = nullptr;
+    }
 }
 
 Affiliation Robot::getAffiliation() {
@@ -110,13 +123,16 @@ bool Robot::isDead() {
 }
 
 void Robot::recieveDamage(int income_damage) {
+    if (income_damage < 0) {
+        income_damage = 0;
+    }
     if (income_damage > cur_hp_) {
         income_damage = cur_hp_;
     }
     cur_hp_ -= income_damage;
 }
 
-void Robot::dealDamage(Robot *target) {
+void Robot::attack(Robot *target) {
     if (cur_ap_ < RB_DEFAULT_ATTACK_COST) {
         return;
     }
@@ -141,3 +157,11 @@ void Robot::heal(Robot *target) {
     spendAP(RB_DEFAULT_ATTACK_COST);
 }
 
+
+void Robot::linkSkillsToField(Field *field) {
+    for (size_t i = 0; i < skills_.size(); i++) {
+        if (skills_[i]) {
+            skills_[i]->linkField(field);
+        }
+    }
+}

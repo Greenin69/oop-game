@@ -28,6 +28,40 @@ void NormalState::draw() {
 }
 
 
+void handleSkillInput(GameCycle *context, Key key, Robot *selected_robot) {
+    switch (key) {
+        case Key::skill1:
+            context->changeToSkillState(selected_robot->skills_[RB_SKILL_1]);
+            return;
+            break;
+        case Key::skill2:
+            context->changeToSkillState(selected_robot->skills_[RB_SKILL_2]);
+            return;
+            break;
+        case Key::skill3:
+            context->changeToSkillState(selected_robot->skills_[RB_SKILL_3]);
+            return;
+            break;
+        case Key::skill4:
+            context->changeToSkillState(selected_robot->skills_[RB_SKILL_4]);
+            return;
+            break;
+
+        case Key::upgrade_skill1:
+            selected_robot->skills_[RB_SKILL_1]->upgrade();
+            break;
+        case Key::upgrade_skill2:
+            selected_robot->skills_[RB_SKILL_2]->upgrade();
+            break;
+        case Key::upgrade_skill3:
+            selected_robot->skills_[RB_SKILL_3]->upgrade();
+            break;
+        case Key::upgrade_skill4:
+            selected_robot->skills_[RB_SKILL_4]->upgrade();
+            break;
+    }
+}
+
 
 // Move State
 
@@ -60,7 +94,7 @@ void MoveState::handleInput(Key key) {
             return;
             break;
 
-        case Key::select:
+        case Key::select: {
             Position cursor_pos = context_->cursor_->getPosition();
             if (context_->field_->getTile(cursor_pos)->getStandingRobot() == selected_robot_) {
                 context_->changeState(new AttackState(context_, selected_robot_));
@@ -71,6 +105,18 @@ void MoveState::handleInput(Key key) {
                 context_->changeState(new NormalState(context_));
                 return;
             }
+            break;
+        }
+
+        case Key::skill1:
+        case Key::skill2:
+        case Key::skill3:
+        case Key::skill4:
+        case Key::upgrade_skill1:
+        case Key::upgrade_skill2:
+        case Key::upgrade_skill3:
+        case Key::upgrade_skill4:
+            handleSkillInput(context_, key, selected_robot_);
             break;
     }
 }
@@ -118,8 +164,12 @@ void AttackState::handleInput(Key key) {
             return;
             break;
 
-        case Key::select:
-            Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
+        case Key::select: {
+            Position cursor_pos = context_->cursor_->getPosition();
+            if (!available_tiles_->contains(cursor_pos)) {
+                break;
+            }
+            Robot *robot = context_->field_->getTile(cursor_pos)->getStandingRobot();
             if (robot && robot->getAffiliation() == Affiliation::enemy) {
                 context_->field_->robotAttack(selected_robot_, robot);
                 context_->changeState(new NormalState(context_));
@@ -135,6 +185,18 @@ void AttackState::handleInput(Key key) {
                 return;
             }
             break;
+        }
+
+        case Key::skill1:
+        case Key::skill2:
+        case Key::skill3:
+        case Key::skill4:
+        case Key::upgrade_skill1:
+        case Key::upgrade_skill2:
+        case Key::upgrade_skill3:
+        case Key::upgrade_skill4:
+            handleSkillInput(context_, key, selected_robot_);
+            break;
     }
 }
 
@@ -148,3 +210,296 @@ void AttackState::draw() {
     delete visable_tiles;
 }
 
+
+// AOEHitState
+
+AOEHitState::AOEHitState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
+
+
+AOEHitState::~AOEHitState() {
+    if (available_tiles_) {
+        delete available_tiles_;
+    }
+}
+
+
+void AOEHitState::onEnter() {
+    for (size_t i = 0; i < selected_robot_->skills_.size(); i++) {
+        if (selected_robot_->skills_[i]->getId() == SkillId::aoe_hit) {
+            skill_num_ = i;
+            skill_ = static_cast<AOEHit*>(selected_robot_->skills_[skill_num_]);
+            break;
+        }
+    }
+
+    Position robot_pos = context_->field_->getRobotPosition(selected_robot_);
+    int skill_range = skill_->getRange();
+    available_tiles_ = context_->field_->findAllTilesInRange(robot_pos, skill_range);
+}
+
+
+void AOEHitState::onExit() {
+    delete available_tiles_;
+    available_tiles_ = nullptr;
+}
+
+
+void AOEHitState::handleInput(Key key) {
+    switch (key) {
+        case Key::cancel:
+            context_->changeState(new NormalState(context_));
+            return;
+            break;
+
+        case Key::select: {
+            Position cursor_pos = context_->cursor_->getPosition();
+            if (available_tiles_->contains(cursor_pos)) {
+                skill_->use(available_tiles_);
+                context_->changeState(new NormalState(context_));
+                return;
+            }
+            break;
+        }
+
+        case Key::skill1:
+        case Key::skill2:
+        case Key::skill3:
+        case Key::skill4:
+        case Key::upgrade_skill1:
+        case Key::upgrade_skill2:
+        case Key::upgrade_skill3:
+        case Key::upgrade_skill4:
+            handleSkillInput(context_, key, selected_robot_);
+            break;
+    }
+}
+
+
+void AOEHitState::draw() {
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+
+    delete visable_tiles;
+}
+
+
+// FarHitState
+
+FarHitState::FarHitState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
+
+
+FarHitState::~FarHitState() {
+    if (available_tiles_) {
+        delete available_tiles_;
+    }
+}
+
+
+void FarHitState::onEnter() {
+    for (size_t i = 0; i < selected_robot_->skills_.size(); i++) {
+        if (selected_robot_->skills_[i]->getId() == SkillId::far_hit) {
+            skill_num_ = i;
+            skill_ = static_cast<FarHit*>(selected_robot_->skills_[skill_num_]);
+            break;
+        }
+    }
+
+    Position robot_pos = context_->field_->getRobotPosition(selected_robot_);
+    int skill_range = skill_->getRange();
+    available_tiles_ = context_->field_->findAllTilesInRange(robot_pos, skill_range);
+}
+
+
+void FarHitState::onExit() {
+    delete available_tiles_;
+    available_tiles_ = nullptr;
+}
+
+
+void FarHitState::handleInput(Key key) {
+    switch (key) {
+        case Key::cancel:
+            context_->changeState(new NormalState(context_));
+            return;
+            break;
+
+        case Key::select: {
+            Position cursor_pos = context_->cursor_->getPosition();
+            if (!available_tiles_->contains(cursor_pos)) {
+                break;
+            }
+            Robot *robot = context_->field_->getTile(cursor_pos)->getStandingRobot();
+            if (robot && robot->getAffiliation() == Affiliation::enemy) {
+                skill_->use(robot);
+                context_->changeState(new NormalState(context_));
+                return;
+            }
+            break;
+        }
+
+        case Key::skill1:
+        case Key::skill2:
+        case Key::skill3:
+        case Key::skill4:
+        case Key::upgrade_skill1:
+        case Key::upgrade_skill2:
+        case Key::upgrade_skill3:
+        case Key::upgrade_skill4:
+            handleSkillInput(context_, key, selected_robot_);
+            break;
+    }
+}
+
+
+void FarHitState::draw() {
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+
+    delete visable_tiles;
+}
+
+
+// SelfHealState
+
+SelfHealState::SelfHealState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
+
+
+SelfHealState::~SelfHealState() {}
+
+
+void SelfHealState::onEnter() {
+    for (size_t i = 0; i < selected_robot_->skills_.size(); i++) {
+        if (selected_robot_->skills_[i]->getId() == SkillId::self_heal) {
+            skill_num_ = i;
+            skill_ = static_cast<SelfHeal*>(selected_robot_->skills_[skill_num_]);
+            break;
+        }
+    }
+}
+
+
+void SelfHealState::onExit() {}
+
+
+void SelfHealState::handleInput(Key key) {
+    switch (key) {
+        case Key::cancel:
+            context_->changeState(new NormalState(context_));
+            return;
+            break;
+
+        case Key::select: {
+            Position cursor_pos = context_->cursor_->getPosition();
+            Robot *robot = context_->field_->getTile(cursor_pos)->getStandingRobot();
+            if (robot && robot == selected_robot_) {
+                skill_->use();
+                context_->changeState(new NormalState(context_));
+                return;
+            }
+            break;
+        }
+
+        case Key::skill1:
+        case Key::skill2:
+        case Key::skill3:
+        case Key::skill4:
+        case Key::upgrade_skill1:
+        case Key::upgrade_skill2:
+        case Key::upgrade_skill3:
+        case Key::upgrade_skill4:
+            handleSkillInput(context_, key, selected_robot_);
+            break;
+    }
+}
+
+
+void SelfHealState::draw() {
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldSelfHeal(selected_robot_, visable_tiles);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+
+    delete visable_tiles;
+}
+
+
+// TeleportationState
+
+TeleportationState::TeleportationState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
+
+
+TeleportationState::~TeleportationState() {
+    if (available_tiles_) {
+        delete available_tiles_;
+    }
+}
+
+
+void TeleportationState::onEnter() {
+    for (size_t i = 0; i < selected_robot_->skills_.size(); i++) {
+        if (selected_robot_->skills_[i]->getId() == SkillId::teleportation) {
+            skill_num_ = i;
+            skill_ = static_cast<Teleportation*>(selected_robot_->skills_[skill_num_]);
+            break;
+        }
+    }
+
+    Position robot_pos = context_->field_->getRobotPosition(selected_robot_);
+    available_tiles_ = context_->field_->findAllTilesInRange(robot_pos, skill_->getRange(), true);
+}
+
+
+void TeleportationState::onExit() {
+    delete available_tiles_;
+    available_tiles_ = nullptr;
+}
+
+
+void TeleportationState::handleInput(Key key) {
+    switch (key) {
+        case Key::cancel:
+            context_->changeState(new NormalState(context_));
+            return;
+            break;
+
+        case Key::select: {
+            Position cursor_pos = context_->cursor_->getPosition();
+            if (available_tiles_->contains(cursor_pos)) {
+                skill_->use(cursor_pos);
+                context_->changeState(new NormalState(context_));
+                return;
+            }
+            break;
+        }
+
+        case Key::skill1:
+        case Key::skill2:
+        case Key::skill3:
+        case Key::skill4:
+        case Key::upgrade_skill1:
+        case Key::upgrade_skill2:
+        case Key::upgrade_skill3:
+        case Key::upgrade_skill4:
+            handleSkillInput(context_, key, selected_robot_);
+            break;
+    }
+}
+
+
+void TeleportationState::draw() {
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    std::unordered_map<Position, int> available_tiles_map;
+    for (auto it = available_tiles_->begin(); it != available_tiles_->end(); it++) {
+        available_tiles_map[*it] = skill_->getSkillCost();
+    }
+
+    context_->io_->output_->drawFieldMovement(&available_tiles_map, visable_tiles);
+    context_->io_->info_out_->printMoveTileInfo(&available_tiles_map, context_->cursor_->getPosition(), selected_robot_->getAvailableAP(), visable_tiles);
+
+    delete visable_tiles;
+}

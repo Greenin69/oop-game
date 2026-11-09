@@ -57,6 +57,7 @@ void Field::spawnRobot(Robot *robot, Position pos) {
     if (tile) {
         tile->setStandingRobot(robot);
         robots_on_field_[robot] = pos;
+        robot->linkSkillsToField(this);
     }
 }
 
@@ -100,7 +101,7 @@ void Field::moveRobot(Robot *robot, Position to, int move_cost) {
 void Field::robotAttack(Robot *attacker, Robot *victim) {
     if (!attacker || !victim) return;
 
-    attacker->dealDamage(victim);
+    attacker->attack(victim);
     if (victim->isDead()) {
         victim->giveEXP(attacker);
         removeRobot(victim);
@@ -191,7 +192,7 @@ struct std::hash<PosRange> {
 };
 
 
-std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int range) {
+std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int range, bool move_tiles) {
     std::unordered_set<Position> *tiles_in_range = new std::unordered_set<Position>;
 
     std::queue<PosRange> queue;
@@ -211,6 +212,13 @@ std::unordered_set<Position> * Field::findAllTilesInRange(Position pos, int rang
             Position next_pos = {cur_pos.x + dx[i], cur_pos.y + dy[i]};
             if (next_pos.x < 0 || next_pos.x >= width_ || next_pos.y < 0 || next_pos.y >= height_) {
                 continue;
+            }
+
+            if (move_tiles) {
+                Tile *next_tile = getTile(next_pos);
+                if (next_tile->getStandingRobot() || next_tile->getAPCost() == 0) {
+                    continue;
+                }
             }
 
             int next_range = current.range + 1;

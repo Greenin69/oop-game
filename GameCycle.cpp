@@ -26,6 +26,28 @@ void GameCycle::changeState(GameplayState *new_state) {
 }
 
 
+void GameCycle::changeToSkillState(Skill *skill) {
+    switch (skill->getId()) {
+        case (SkillId::aoe_hit):
+            changeState(new AOEHitState(this, skill->getCaster()));
+            return;
+            break;
+        case (SkillId::far_hit):
+            changeState(new FarHitState(this, skill->getCaster()));
+            return;
+            break;
+        case (SkillId::self_heal):
+            changeState(new SelfHealState(this, skill->getCaster()));
+            return;
+            break;
+        case (SkillId::teleportation):
+            changeState(new TeleportationState(this, skill->getCaster()));
+            return;
+            break;
+    }
+}
+
+
 Key GameCycle::readKey() {
     return io_->input_->readKey();
 }

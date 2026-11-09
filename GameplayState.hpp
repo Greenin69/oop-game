@@ -1,6 +1,7 @@
 #ifndef GAMEPLAYSTATE_HOG
 #define GAMEPLAYSTATE_HOG
 
+#include "Skill.hpp"
 #include "io/IOCore.hpp"
 
 class GameCycle;
@@ -54,6 +55,77 @@ private:
 public:
     AttackState(GameCycle *gc, Robot *robot);
     ~AttackState();
+
+    void onEnter() override;
+    void onExit() override;
+    void handleInput(Key key) override;
+    void draw() override;
+};
+
+
+class AOEHitState: public GameplayState {
+private:
+    Robot *selected_robot_;
+    AOEHit *skill_;
+    int skill_num_;
+    std::unordered_set<Position> *available_tiles_;
+
+public:
+    AOEHitState(GameCycle *gc, Robot *robot);
+    ~AOEHitState();
+
+    void onEnter() override;
+    void onExit() override;
+    void handleInput(Key key) override;
+    void draw() override;
+};
+
+
+class FarHitState: public GameplayState {
+private:
+    Robot *selected_robot_;
+    FarHit *skill_;
+    int skill_num_;
+    std::unordered_set<Position> *available_tiles_;
+
+public:
+    FarHitState(GameCycle *gc, Robot *robot);
+    ~FarHitState();
+
+    void onEnter() override;
+    void onExit() override;
+    void handleInput(Key key) override;
+    void draw() override;
+};
+
+
+class SelfHealState: public GameplayState {
+private:
+    Robot *selected_robot_;
+    SelfHeal *skill_;
+    int skill_num_;
+
+public:
+    SelfHealState(GameCycle *gc, Robot *robot);
+    ~SelfHealState();
+
+    void onEnter() override;
+    void onExit() override;
+    void handleInput(Key key) override;
+    void draw() override;
+};
+
+
+class TeleportationState: public GameplayState {
+private:
+    Robot *selected_robot_;
+    Teleportation *skill_;
+    int skill_num_;
+    std::unordered_set<Position> *available_tiles_;
+
+public:
+    TeleportationState(GameCycle *gc, Robot *robot);
+    ~TeleportationState();
 
     void onEnter() override;
     void onExit() override;

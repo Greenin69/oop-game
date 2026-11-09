@@ -47,12 +47,7 @@ void OutputSys::drawFieldNormal(std::unordered_set<Position> *visable_tiles) {
 
             char frame = getFrameChar(Position{x, y});
 
-            if (!visable_tiles->contains(Position{x, y})) {
-                if (known_impassable_tiles.contains(Position{x, y})) {
-                    drawTile(OS_IMPASSABLE_TILE, frame, TC_GRAY_FG, TC_DEFAULT_BG);
-                    continue;
-                }
-                drawTile(OS_UNSEEN_TILE, frame, TC_GRAY_FG, TC_DEFAULT_BG);
+            if (printIfUnseenTile(visable_tiles, Position{x, y}, frame)) {
                 continue;
             }
 
@@ -76,7 +71,7 @@ void OutputSys::drawFieldNormal(std::unordered_set<Position> *visable_tiles) {
         }
         moveCursorDown(1);
     }
-//    restoreCursorPosition();
+    restoreCursorPosition();
 }
 
 
@@ -89,12 +84,7 @@ void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted
 
             char frame = getFrameChar(Position{x, y});
 
-            if (!visable_tiles->contains(Position{x, y})) {
-                if (known_impassable_tiles.contains(Position{x, y})) {
-                    drawTile(OS_IMPASSABLE_TILE, frame, TC_GRAY_FG, TC_DEFAULT_BG);
-                    continue;
-                }
-                drawTile(OS_UNSEEN_TILE, frame, TC_GRAY_FG, TC_DEFAULT_BG);
+            if (printIfUnseenTile(visable_tiles, Position{x, y}, frame)) {
                 continue;
             }
 
@@ -108,8 +98,8 @@ void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted
             bool selected_tile = false;
 
             if (highlighted_tiles->contains(Position{x, y})) {
-                 bg_color = TC_BLUE_BG;
-                 selected_tile = true;
+                bg_color = TC_BLUE_BG;
+                selected_tile = true;
             }
 
             Robot *tile_robot = tile->getStandingRobot();
@@ -133,7 +123,7 @@ void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted
         }
         moveCursorDown(1);
     }
-//    restoreCursorPosition();
+    restoreCursorPosition();
 }
 
 
@@ -146,12 +136,7 @@ void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles,
 
             char frame = getFrameChar(Position{x, y});
 
-            if (!visable_tiles->contains(Position{x, y})) {
-                if (known_impassable_tiles.contains(Position{x, y})) {
-                    drawTile(OS_IMPASSABLE_TILE, frame, TC_GRAY_FG, TC_DEFAULT_BG);
-                    continue;
-                }
-                drawTile(OS_UNSEEN_TILE, frame, TC_GRAY_FG, TC_DEFAULT_BG);
+            if (printIfUnseenTile(visable_tiles, Position{x, y}, frame)) {
                 continue;
             }
 
@@ -165,8 +150,8 @@ void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles,
             bool selected_tile = false;
 
             if (highlighted_tiles->contains(Position{x, y})) {
-                 bg_color = TC_RED_BG;
-                 selected_tile = true;
+                bg_color = TC_RED_BG;
+                selected_tile = true;
             }
 
             Robot *tile_robot = tile->getStandingRobot();
@@ -189,7 +174,51 @@ void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles,
         }
         moveCursorDown(1);
     }
-//    restoreCursorPosition();
+    restoreCursorPosition();
+}
+
+
+void OutputSys::drawFieldSelfHeal(Robot *selected_robot, std::unordered_set<Position> *visable_tiles) {
+    moveCursorUp(field_height_);
+
+    for (int y = 0; y < field_height_; y++) {
+        for (int x = 0; x < field_width_; x++) {
+            Tile *tile = field_->getTile(x, y);
+
+            char frame = getFrameChar(Position{x, y});
+
+            if (printIfUnseenTile(visable_tiles, Position{x, y}, frame)) {
+                continue;
+            }
+
+            char content = tile->getAPCost() ? OS_TILE : OS_IMPASSABLE_TILE;
+            if (content == OS_IMPASSABLE_TILE) {
+                known_impassable_tiles.insert(Position{x, y});
+            }
+
+            std::string fg_color = TC_DEFAULT_FG;
+            std::string bg_color = TC_DEFAULT_BG;
+            Robot *tile_robot = tile->getStandingRobot();
+
+            if (tile_robot) {
+                content = OS_ROBOT;
+                switch (tile_robot->getAffiliation()) {
+                    case Affiliation::player:
+                        fg_color = TC_BLUE_FG;
+                        if (tile_robot == selected_robot) {
+                            bg_color = TC_GREEN_BG;
+                        }
+                        break;
+                    case Affiliation::enemy: fg_color = TC_RED_FG; break;
+                    case Affiliation::ally: fg_color = TC_GREEN_FG; break;
+                }
+            }
+
+            drawTile(content, frame, fg_color, bg_color);
+        }
+        moveCursorDown(1);
+    }
+    restoreCursorPosition();
 }
 
 
@@ -205,6 +234,18 @@ char OutputSys::getFrameChar(Position pos) {
         return '[';
     }
     return ' ';
+}
+
+bool OutputSys::printIfUnseenTile(std::unordered_set<Position> *visable_tiles, Position tile_pos, char frame) {
+    if (!visable_tiles->contains(tile_pos)) {
+        if (known_impassable_tiles.contains(tile_pos)) {
+            drawTile(OS_IMPASSABLE_TILE, frame, TC_GRAY_FG, TC_DEFAULT_BG);
+            return true;
+        }
+        drawTile(OS_UNSEEN_TILE, frame, TC_GRAY_FG, TC_DEFAULT_BG);
+        return true;
+    }
+    return false;
 }
 
 

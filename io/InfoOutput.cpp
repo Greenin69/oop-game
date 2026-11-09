@@ -110,8 +110,10 @@ void InfoOutput::printMoveTileInfo(std::unordered_map<Position, int> *highlighte
     }
     else if (highlighted_tiles->contains(pos)) {
         int move_cost = (*highlighted_tiles)[pos];
-        if (robot_ap - move_cost == 0) {
-            std::cout << "AP: " << robot_ap << " -> " << TC_RED_FG << 0 << TC_DEFAULT_FG;
+        int remainded_ap = robot_ap - move_cost;
+
+        if (remainded_ap <= 0) {
+            std::cout << "AP: " << robot_ap << " -> " << TC_RED_FG << remainded_ap << TC_DEFAULT_FG;
         }
         else {
             std::cout << "AP: " << robot_ap << " -> " << TC_YELLOW_FG << robot_ap - move_cost

@@ -28,12 +28,14 @@ public:
     void drawFieldNormal(std::unordered_set<Position> *visable_tiles);
     void drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles, std::unordered_set<Position> *visable_tiles);
     void drawFieldAttack(std::unordered_set<Position> *highlighted_tiles, std::unordered_set<Position> *visable_tiles);
+void drawFieldSelfHeal(Robot *selected_robot, std::unordered_set<Position> *visable_tiles);
 
     void updateTurnCounter(int turn);
 
 private:
     void drawTile(char content, char o_frame, std::string fg_color, std::string bg_color);
     char getFrameChar(Position pos);
+    bool printIfUnseenTile(std::unordered_set<Position> *visable_tiles, Position tile_pos, char frame);
 
     void hideCursor();
     void showCursor();

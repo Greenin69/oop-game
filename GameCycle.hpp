@@ -23,6 +23,7 @@ public:
     ~GameCycle();
 
     void changeState(GameplayState *new_state);
+    void changeToSkillState(Skill *skill);
     Key readKey();
 
     void render();

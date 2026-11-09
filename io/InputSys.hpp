@@ -11,6 +11,16 @@ enum class Key {
     left,
     right,
 
+    skill1,
+    skill2,
+    skill3,
+    skill4,
+
+    upgrade_skill1,
+    upgrade_skill2,
+    upgrade_skill3,
+    upgrade_skill4,
+
     cancel,
     select,
     turn_end

@@ -1,0 +1,193 @@
+#include "Skill.hpp"
+
+
+// AOEHit
+
+AOEHit::AOEHit(Robot *robot): id_(SkillId::aoe_hit), caster_(robot), field_(nullptr) {
+    level_ = 1;
+    skill_cost_ = SK_AOEHIT_DEF_COST;
+    range_ = SK_AOEHIT_DEF_RANGE;
+}
+
+SkillId AOEHit::getId() const {
+    return id_;
+}
+
+Robot * AOEHit::getCaster() {
+    return caster_;
+}
+
+int AOEHit::getSkillCost() {
+    return skill_cost_;
+}
+
+int AOEHit::getRange() {
+    return range_;
+}
+
+void AOEHit::linkField(Field *field) {
+    field_ = field;
+}
+
+void AOEHit::upgrade() {
+    if (level_ < SK_MAX_LEVEL) {
+        level_++;
+        range_++;
+    }
+}
+
+void AOEHit::use(std::unordered_set<Position> *attack_tiles) {
+    if (caster_->getAvailableAP() < skill_cost_) {
+        return;
+    }
+
+    for (auto it = attack_tiles->begin(); it != attack_tiles->end(); it++) {
+        Robot *target = field_->getTile(*it)->getStandingRobot();
+        if (target && target->getAffiliation() == Affiliation::enemy) {
+            target->recieveDamage(caster_->getDamage());
+
+            if (target->isDead()) {
+                target->giveEXP(caster_);
+                field_->removeRobot(target);
+            }
+        }
+    }
+
+    caster_->spendAP(skill_cost_);
+}
+
+
+// FarHit
+
+FarHit::FarHit(Robot *robot): id_(SkillId::far_hit), caster_(robot), field_(nullptr) {
+    level_ = 1;
+    skill_cost_ = SK_FARHIT_DEF_COST;
+    damage_mult_ = SK_FARHIT_DEF_DM;
+    range_ = SK_FARHIT_DEF_RANGE;
+}
+
+SkillId FarHit::getId() const {
+    return id_;
+}
+
+Robot * FarHit::getCaster() {
+    return caster_;
+}
+
+int FarHit::getSkillCost() {
+    return skill_cost_;
+}
+
+int FarHit::getRange() {
+    return range_;
+}
+
+void FarHit::linkField(Field *field) {
+    field_ = field;
+}
+
+void FarHit::upgrade() {
+    if (level_ < SK_MAX_LEVEL) {
+        level_++;
+        damage_mult_ += SK_FARHIT_UPGRADE_DM;
+    }
+}
+
+void FarHit::use(Robot *target) {
+    if (!target) return;
+    if (caster_->getAvailableAP() < skill_cost_) {
+        return;
+    }
+
+    int res_damage = caster_->getDamage() * damage_mult_;
+    target->recieveDamage(res_damage);
+
+    if (target->isDead()) {
+        target->giveEXP(caster_);
+        field_->removeRobot(target);
+    }
+
+    caster_->spendAP(skill_cost_);
+}
+
+
+// SelfHeal
+
+SelfHeal::SelfHeal(Robot *robot): id_(SkillId::self_heal), caster_(robot) {
+    level_ = 1;
+    skill_cost_ = SK_SELFHEAL_DEF_COST;
+    heal_mult_ = SK_SELFHEAL_DEF_HM;
+}
+
+SkillId SelfHeal::getId() const {
+    return id_;
+}
+
+Robot * SelfHeal::getCaster() {
+    return caster_;
+}
+
+int SelfHeal::getSkillCost() {
+    return skill_cost_;
+}
+
+void SelfHeal::upgrade() {
+    if (level_ < SK_MAX_LEVEL) {
+        level_++;
+        heal_mult_ += SK_SELFHEAL_UPGRADE_HM;
+    }
+}
+
+void SelfHeal::use() {
+    if (caster_->getAvailableAP() < skill_cost_) {
+        return;
+    }
+
+    int res_heal = (caster_->getDamage() / 2) * heal_mult_;
+    caster_->recieveHeal(res_heal);
+    caster_->spendAP(skill_cost_);
+}
+
+
+// Teleportation
+
+Teleportation::Teleportation(Robot *robot): id_(SkillId::teleportation), caster_(robot), field_(nullptr) {
+    level_ = 1;
+    skill_cost_ = SK_TP_DEF_COST;
+    range_ = SK_TP_DEF_RANGE;
+}
+
+SkillId Teleportation::getId() const {
+    return id_;
+}
+
+Robot * Teleportation::getCaster() {
+    return caster_;
+}
+
+int Teleportation::getSkillCost() {
+    return skill_cost_;
+}
+
+int Teleportation::getRange() {
+    return range_;
+}
+
+void Teleportation::linkField(Field *field) {
+    field_ = field;
+}
+
+void Teleportation::upgrade() {
+    if (level_ < SK_MAX_LEVEL) {
+        level_++;
+        skill_cost_--;
+    }
+}
+
+void Teleportation::use(Position target_pos) {
+    if (caster_->getAvailableAP() < skill_cost_) {
+        return;
+    }
+
+    field_->moveRobot(caster_, target_pos, skill_cost_);
+}

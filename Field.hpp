@@ -41,7 +41,7 @@ public:
     void restoreRobotsAP();
 
     std::unordered_map<Position, int> * findValidMoves(Robot *robot);
-    std::unordered_set<Position> * findAllTilesInRange(Position pos, int range);
+    std::unordered_set<Position> * findAllTilesInRange(Position pos, int range, bool move_tiles = false);
     std::unordered_set<Position> * findAllVisableTiles();
 
     std::vector<Robot*> * getVectorOfRobots(std::vector<Affiliation> *affs);

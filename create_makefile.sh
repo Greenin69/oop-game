@@ -37,6 +37,6 @@ while read file; do
 done
 
 echo "clear_obj:" >> $MAKEFILE
-echo -e "\trm -rf \$(OBJ_DIR)" >> $MAKEFILE
+echo -e "\trm -rf \$(OBJ_DIR)/" >> $MAKEFILE
 
 echo "$MAKEFILE was created"
