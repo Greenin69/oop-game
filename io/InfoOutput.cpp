@@ -36,6 +36,24 @@ void InfoOutput::printTileInfo(Position pos, std::unordered_set<Position> *visab
     else {
         std::cout << "AP cost: " << ap_cost;
     }
+    takeNextLine();
+
+    switch (tile->getStatusId()) {
+        case StatusId::none:
+            break;
+        case StatusId::slowdown:
+            std::cout << "Status: Slowdown";
+            break;
+        case StatusId::overload:
+            std::cout << "Status: Overload";
+            break;
+        case StatusId::burn:
+            std::cout << "Status: Burn";
+            break;
+        case StatusId::shield:
+            std::cout << "Status: Shield";
+            break;
+    }
 
     restoreCursorPosition();
 }
@@ -156,6 +174,24 @@ void InfoOutput::printMoveTileInfo(std::unordered_map<Position, int> *highlighte
     }
     else {
         std::cout << "AP cost: " << ap_cost;
+    }
+    takeNextLine();
+
+    switch (tile->getStatusId()) {
+        case StatusId::none:
+            break;
+        case StatusId::slowdown:
+            std::cout << "Status: Slowdown";
+            break;
+        case StatusId::overload:
+            std::cout << "Status: Overload";
+            break;
+        case StatusId::burn:
+            std::cout << "Status: Burn";
+            break;
+        case StatusId::shield:
+            std::cout << "Status: Shield";
+            break;
     }
 
     restoreCursorPosition();

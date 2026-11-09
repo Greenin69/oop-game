@@ -17,6 +17,7 @@ int main() {
         else {
             for (int y = 5; y < 10; y++) {
                 level_field->getTile(Position{x, y})->setAPCost(4);
+                level_field->getTile(Position{x, y})->setStatusId(StatusId::slowdown);
             }
         }
         level_field->getTile(Position{x, 7})->setAPCost(0);
@@ -45,6 +46,17 @@ int main() {
             level_field->getTile(Position{x, y})->setAPCost(2);
         }
     }
+
+    for (int x = 0; x < 20; x++) {
+        level_field->getTile(Position{x, 0})->setStatusId(StatusId::overload);
+        level_field->getTile(Position{x, 14})->setStatusId(StatusId::burn);
+    }
+
+    for (int y = 5; y < 10; y++) {
+        level_field->getTile(Position{4, y})->setStatusId(StatusId::shield);
+        level_field->getTile(Position{16, y})->setStatusId(StatusId::shield);
+    }
+
 
     Robot *player = new Robot(Affiliation::player);
 
