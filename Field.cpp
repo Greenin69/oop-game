@@ -84,6 +84,10 @@ Position Field::getRobotPosition(Robot *robot) {
 
 
 void Field::moveRobot(Robot *robot, Position to, int move_cost) {
+    if (robot->haveStatus(StatusId::slowdown)) {
+        return;
+    }
+
     Tile *from_tile = getTile(getRobotPosition(robot));
     Tile *to_tile = getTile(to);
 

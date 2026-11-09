@@ -53,6 +53,11 @@ void AOEHit::use(std::unordered_set<Position> *attack_tiles) {
     if (caster_->getAvailableAP() < skill_cost_) {
         return;
     }
+    if (caster_->haveStatus(StatusId::overload)) {
+        caster_->removeStatus(StatusId::overload);
+        caster_->spendAP(skill_cost_);
+        return;
+    }
 
     for (auto it = attack_tiles->begin(); it != attack_tiles->end(); it++) {
         Robot *target = field_->getTile(*it)->getStandingRobot();
@@ -125,6 +130,11 @@ void FarHit::use(Robot *target) {
     if (caster_->getAvailableAP() < skill_cost_) {
         return;
     }
+    if (caster_->haveStatus(StatusId::overload)) {
+        caster_->removeStatus(StatusId::overload);
+        caster_->spendAP(skill_cost_);
+        return;
+    }
 
     int res_damage = caster_->getDamage() * damage_mult_;
     target->recieveDamage(res_damage);
@@ -181,6 +191,11 @@ void SelfHeal::upgrade() {
 
 void SelfHeal::use() {
     if (caster_->getAvailableAP() < skill_cost_) {
+        return;
+    }
+    if (caster_->haveStatus(StatusId::overload)) {
+        caster_->removeStatus(StatusId::overload);
+        caster_->spendAP(skill_cost_);
         return;
     }
 
@@ -245,6 +260,11 @@ void Teleportation::upgrade() {
 
 void Teleportation::use(Position target_pos) {
     if (caster_->getAvailableAP() < skill_cost_) {
+        return;
+    }
+    if (caster_->haveStatus(StatusId::overload)) {
+        caster_->removeStatus(StatusId::overload);
+        caster_->spendAP(skill_cost_);
         return;
     }
 

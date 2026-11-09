@@ -91,7 +91,7 @@ void Overload::apply(Robot *target) {
         owner_->statuses_.push_back(this);
     }
     else {
-        delete this;
+        delete this;  // yapii suicide
     }
 }
 
