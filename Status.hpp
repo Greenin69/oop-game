@@ -7,6 +7,7 @@ class Robot;
 
 
 enum class StatusId {
+    none,
     slowdown,
     overload,
     burn,
