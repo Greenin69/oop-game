@@ -4,7 +4,7 @@
 // AOEHit
 
 AOEHit::AOEHit(Robot *robot): id_(SkillId::aoe_hit), caster_(robot), field_(nullptr) {
-    level_ = 1;
+    level_ = 0;
     skill_cost_ = SK_AOEHIT_DEF_COST;
     range_ = SK_AOEHIT_DEF_RANGE;
 }
@@ -34,10 +34,19 @@ void AOEHit::linkField(Field *field) {
 }
 
 void AOEHit::upgrade() {
-    if (level_ < SK_MAX_LEVEL) {
+    if (caster_->getSkillPoints() == 0) {
+        return;
+    }
+
+    if (level_ == 0) {
+        level_++;
+    }
+    else if (level_ < SK_MAX_LEVEL) {
         level_++;
         range_++;
     }
+
+    caster_->spendSkillPoint();
 }
 
 void AOEHit::use(std::unordered_set<Position> *attack_tiles) {
@@ -64,7 +73,7 @@ void AOEHit::use(std::unordered_set<Position> *attack_tiles) {
 // FarHit
 
 FarHit::FarHit(Robot *robot): id_(SkillId::far_hit), caster_(robot), field_(nullptr) {
-    level_ = 1;
+    level_ = 0;
     skill_cost_ = SK_FARHIT_DEF_COST;
     damage_mult_ = SK_FARHIT_DEF_DM;
     range_ = SK_FARHIT_DEF_RANGE;
@@ -95,10 +104,19 @@ void FarHit::linkField(Field *field) {
 }
 
 void FarHit::upgrade() {
-    if (level_ < SK_MAX_LEVEL) {
+    if (caster_->getSkillPoints() == 0) {
+        return;
+    }
+
+    if (level_ == 0) {
+        level_++;
+    }
+    else if (level_ < SK_MAX_LEVEL) {
         level_++;
         damage_mult_ += SK_FARHIT_UPGRADE_DM;
     }
+
+    caster_->spendSkillPoint();
 }
 
 void FarHit::use(Robot *target) {
@@ -122,7 +140,7 @@ void FarHit::use(Robot *target) {
 // SelfHeal
 
 SelfHeal::SelfHeal(Robot *robot): id_(SkillId::self_heal), caster_(robot) {
-    level_ = 1;
+    level_ = 0;
     skill_cost_ = SK_SELFHEAL_DEF_COST;
     heal_mult_ = SK_SELFHEAL_DEF_HM;
 }
@@ -144,10 +162,19 @@ int SelfHeal::getLevel() {
 }
 
 void SelfHeal::upgrade() {
-    if (level_ < SK_MAX_LEVEL) {
+    if (caster_->getSkillPoints() == 0) {
+        return;
+    }
+
+    if (level_ == 0) {
+        level_++;
+    }
+    else if (level_ < SK_MAX_LEVEL) {
         level_++;
         heal_mult_ += SK_SELFHEAL_UPGRADE_HM;
     }
+
+    caster_->spendSkillPoint();
 }
 
 void SelfHeal::use() {
@@ -164,7 +191,7 @@ void SelfHeal::use() {
 // Teleportation
 
 Teleportation::Teleportation(Robot *robot): id_(SkillId::teleportation), caster_(robot), field_(nullptr) {
-    level_ = 1;
+    level_ = 0;
     skill_cost_ = SK_TP_DEF_COST;
     range_ = SK_TP_DEF_RANGE;
 }
@@ -194,10 +221,19 @@ void Teleportation::linkField(Field *field) {
 }
 
 void Teleportation::upgrade() {
-    if (level_ < SK_MAX_LEVEL) {
+    if (caster_->getSkillPoints() == 0) {
+        return;
+    }
+
+    if (level_ == 0) {
+        level_++;
+    }
+    else if (level_ < SK_MAX_LEVEL) {
         level_++;
         skill_cost_--;
     }
+
+    caster_->spendSkillPoint();
 }
 
 void Teleportation::use(Position target_pos) {

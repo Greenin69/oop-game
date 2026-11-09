@@ -52,6 +52,7 @@ private:
     int level_;
     int exp_;
     int next_lvl_exp_;
+    int skill_points_;
 
 public:
     std::array<Skill*, 4> skills_;
@@ -62,6 +63,7 @@ public:
     int getLVL();
     int getEXP();
     int getNextLvlExp();
+    int getSkillPoints();
     int getMaxHP();
     int getCurrentHP();
     int getMaxAP();
@@ -69,6 +71,8 @@ public:
     int getDamage();
     int getAttackRange();
     int getVisualRange();
+
+    void spendSkillPoint();
 
     void spendAP(int ap);
     void restoreAP();

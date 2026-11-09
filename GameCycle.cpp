@@ -29,20 +29,28 @@ void GameCycle::changeState(GameplayState *new_state) {
 void GameCycle::changeToSkillState(Skill *skill) {
     switch (skill->getId()) {
         case (SkillId::aoe_hit):
-            changeState(new AOEHitState(this, skill->getCaster()));
-            return;
+            if (skill->getLevel() != 0) {
+                changeState(new AOEHitState(this, skill->getCaster()));
+                return;
+            }
             break;
         case (SkillId::far_hit):
-            changeState(new FarHitState(this, skill->getCaster()));
-            return;
+            if (skill->getLevel() != 0) {
+                changeState(new FarHitState(this, skill->getCaster()));
+                return;
+            }
             break;
         case (SkillId::self_heal):
-            changeState(new SelfHealState(this, skill->getCaster()));
-            return;
+            if (skill->getLevel() != 0) {
+                changeState(new SelfHealState(this, skill->getCaster()));
+                return;
+            }
             break;
         case (SkillId::teleportation):
-            changeState(new TeleportationState(this, skill->getCaster()));
-            return;
+            if (skill->getLevel() != 0) {
+                changeState(new TeleportationState(this, skill->getCaster()));
+                return;
+            }
             break;
     }
 }

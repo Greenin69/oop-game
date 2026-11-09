@@ -62,6 +62,9 @@ void InfoOutput::printRobotInfo(Robot *robot) {
     if (affiliation == Affiliation::player) {
         std::cout << "EXP: " << robot->getEXP() << "/" << robot->getNextLvlExp();
         takeNextLine();
+
+        std::cout << "SP: " << robot->getSkillPoints();
+        takeNextLine();
     }
 
     std::cout << "AP: " << robot->getAvailableAP() << "/" << robot->getMaxAP();
@@ -73,8 +76,8 @@ void InfoOutput::printRobotInfo(Robot *robot) {
     std::cout << "Damage: " << robot->getDamage();
     takeNextLine();
 
-    std::cout << "Attack Range: " << robot->getAttackRange();
-    takeNextLine();
+//    std::cout << "Attack Range: " << robot->getAttackRange();
+//    takeNextLine();
 
     std::cout << "Visual Range: " << robot->getVisualRange();
 

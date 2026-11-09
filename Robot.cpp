@@ -8,6 +8,7 @@ Robot::Robot(Affiliation affiliation, int level): affiliation_(affiliation), lev
     for (int i = 0; i < level_ - 1; i++) {
         next_lvl_exp_ *= RB_LVLUP_BONUS;
     }
+    skill_points_ = 1;
 
     max_hp_ = RB_DEFAULT_HP;
     for (int i = 0; i < level_ - 1; i++) {
@@ -55,6 +56,10 @@ int Robot::getNextLvlExp() {
     return next_lvl_exp_;
 }
 
+int Robot::getSkillPoints() {
+    return skill_points_;
+}
+
 int Robot::getMaxHP() {
     return max_hp_;
 }
@@ -81,6 +86,10 @@ int Robot::getVisualRange() {
     return visual_range_;
 }
 
+void Robot::spendSkillPoint() {
+    if (skill_points_ == 0) return;
+    skill_points_--;
+}
 
 void Robot::spendAP(int ap) {
     if (ap <= 0) return;
@@ -109,6 +118,7 @@ void Robot::lvlUp() {
     exp_ -= next_lvl_exp_;
     level_++;
     next_lvl_exp_ *= RB_LVLUP_BONUS;
+    skill_points_++;
 
     float hp_percent = (float)cur_hp_ / max_hp_;
     max_hp_ *= RB_LVLUP_BONUS;
