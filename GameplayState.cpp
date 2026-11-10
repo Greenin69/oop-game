@@ -2,31 +2,6 @@
 #include "GameCycle.hpp"
 
 
-// Noraml State
-
-void NormalState::handleInput(Key key) {
-    switch (key) {
-        case Key::select:
-            Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
-            if (robot && robot->getAffiliation() == Affiliation::player) {
-                context_->changeState(new MoveState(context_, robot));
-                return;
-            }
-            break;
-
-    }
-}
-
-
-void NormalState::draw() {
-    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
-
-    context_->io_->output_->drawFieldNormal(visable_tiles);
-    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
-
-    delete visable_tiles;
-}
-
 
 void handleSkillInput(GameCycle *context, Key key, Robot *selected_robot) {
     switch (key) {
@@ -63,8 +38,138 @@ void handleSkillInput(GameCycle *context, Key key, Robot *selected_robot) {
 }
 
 
-// Move State
+// Noraml State
 
+void NormalState::handleInput(Key key) {
+    switch (key) {
+        case Key::select: {
+            Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
+            if (robot && robot->getAffiliation() == Affiliation::player) {
+                context_->changeState(new MoveState(context_, robot));
+                return;
+            }
+            break;
+        }
+        case Key::view:
+            context_->changeState(new HighlightEnemiesState(context_));
+            break;
+    }
+}
+
+
+void NormalState::draw() {
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldNormal(visable_tiles);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+
+    delete visable_tiles;
+}
+
+
+// HighlightEnemiesState
+
+void HighlightEnemiesState::handleInput(Key key) {
+    switch (key) {
+        case Key::cancel:
+            context_->changeState(new NormalState(context_));
+            return;
+            break;
+
+        case Key::select: {
+            Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
+            if (robot && robot->getAffiliation() == Affiliation::player) {
+                context_->changeState(new MoveState(context_, robot));
+                return;
+            }
+            break;
+        }
+        case Key::view:
+            context_->changeState(new HighlightImpassableState(context_));
+            break;
+    }
+}
+
+
+void HighlightEnemiesState::draw() {
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldHighlight(visable_tiles, true, false, false);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+
+    delete visable_tiles;
+}
+
+
+// HighlightImpassableState
+
+void HighlightImpassableState::handleInput(Key key) {
+    switch (key) {
+        case Key::cancel:
+            context_->changeState(new NormalState(context_));
+            return;
+            break;
+
+        case Key::select: {
+            Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
+            if (robot && robot->getAffiliation() == Affiliation::player) {
+                context_->changeState(new MoveState(context_, robot));
+                return;
+            }
+            break;
+        }
+        case Key::view:
+            context_->changeState(new HighlightStatusesState(context_));
+            break;
+    }
+}
+
+
+void HighlightImpassableState::draw() {
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldHighlight(visable_tiles, false, true, false);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+
+    delete visable_tiles;
+}
+
+
+// HighlightStatusesState
+
+void HighlightStatusesState::handleInput(Key key) {
+    switch (key) {
+        case Key::cancel:
+            context_->changeState(new NormalState(context_));
+            return;
+            break;
+
+        case Key::select: {
+            Robot *robot = context_->field_->getTile(context_->cursor_->getPosition())->getStandingRobot();
+            if (robot && robot->getAffiliation() == Affiliation::player) {
+                context_->changeState(new MoveState(context_, robot));
+                return;
+            }
+            break;
+        }
+        case Key::view:
+            context_->changeState(new NormalState(context_));
+            break;
+    }
+}
+
+
+void HighlightStatusesState::draw() {
+    std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
+
+    context_->io_->output_->drawFieldHighlight(visable_tiles, false, false, true);
+    context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
+
+    delete visable_tiles;
+}
+
+
+// Move State
 
 MoveState::MoveState(GameCycle *context, Robot *robot): GameplayState(context), selected_robot_(robot) {}
 

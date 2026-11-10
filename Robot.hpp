@@ -64,6 +64,7 @@ public:
     std::vector<Status*> statuses_;
 
     Robot(Affiliation affiliation, int level = 1);
+    ~Robot();
 
     Affiliation getAffiliation();
     int getLVL();

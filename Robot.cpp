@@ -41,6 +41,20 @@ Robot::Robot(Affiliation affiliation, int level): affiliation_(affiliation), lev
     }
 }
 
+Robot::~Robot() {
+    if (skills_[RB_SKILL_1]) delete skills_[RB_SKILL_1];
+    if (skills_[RB_SKILL_2]) delete skills_[RB_SKILL_2];
+    if (skills_[RB_SKILL_3]) delete skills_[RB_SKILL_3];
+    if (skills_[RB_SKILL_4]) delete skills_[RB_SKILL_4];
+
+    for (auto it = statuses_.begin(); it != statuses_.end(); it++) {
+        if (*it) {
+            delete *it;
+        }
+    }
+}
+
+
 Affiliation Robot::getAffiliation() {
     return affiliation_;
 }

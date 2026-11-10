@@ -29,6 +29,7 @@ Key InputSys::readKey() {
         case '#': return Key::upgrade_skill3;  // shift + 3
         case '$': return Key::upgrade_skill4;  // shift + 4
 
+        case 'v': return Key::view;
         case ' ': return Key::select;
         case 27 : return Key::cancel;   // ESC
         case 10 : return Key::turn_end; // Enter

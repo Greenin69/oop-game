@@ -31,6 +31,33 @@ public:
 };
 
 
+class HighlightEnemiesState: public GameplayState {
+public:
+    using GameplayState::GameplayState;
+
+    void handleInput(Key key) override;
+    void draw() override;
+};
+
+
+class HighlightImpassableState: public GameplayState {
+public:
+    using GameplayState::GameplayState;
+
+    void handleInput(Key key) override;
+    void draw() override;
+};
+
+
+class HighlightStatusesState: public GameplayState {
+public:
+    using GameplayState::GameplayState;
+
+    void handleInput(Key key) override;
+    void draw() override;
+};
+
+
 class MoveState: public GameplayState {
 private:
     Robot *selected_robot_;

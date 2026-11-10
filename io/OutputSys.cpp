@@ -75,6 +75,57 @@ void OutputSys::drawFieldNormal(std::unordered_set<Position> *visable_tiles) {
 }
 
 
+void OutputSys::drawFieldHighlight(std::unordered_set<Position> *visable_tiles,
+                                   bool enemies, bool impassables, bool statuses)
+{
+    moveCursorUp(field_height_);
+
+    for (int y = 0; y < field_height_; y++) {
+        for (int x = 0; x < field_width_; x++) {
+            Tile *tile = field_->getTile(x, y);
+
+            char frame = getFrameChar(Position{x, y});
+
+            if (printIfUnseenTile(visable_tiles, Position{x, y}, frame)) {
+                continue;
+            }
+
+            std::string bg_color = TC_DEFAULT_BG;
+
+            char content = tile->getAPCost() ? OS_TILE : OS_IMPASSABLE_TILE;
+            if (content == OS_IMPASSABLE_TILE) {
+                if (impassables) {
+                    bg_color = TC_MAGENTA_BG;
+                }
+                known_impassable_tiles.insert(Position{x, y});
+            }
+
+            std::string fg_color = TC_DEFAULT_FG;
+            Robot *tile_robot = tile->getStandingRobot();
+            if (tile_robot) {
+                content = OS_ROBOT;
+                switch (tile_robot->getAffiliation()) {
+                    case Affiliation::player: fg_color = TC_BLUE_FG; break;
+                    case Affiliation::enemy:
+                        fg_color = enemies ? TC_DEFAULT_FG : TC_RED_FG;
+                        bg_color = enemies ? TC_RED_BG : TC_DEFAULT_BG;
+                        break;
+                    case Affiliation::ally: fg_color = TC_GREEN_FG; break;
+                }
+            }
+
+            if (statuses && tile->getStatusId() != StatusId::none) {
+                bg_color = TC_YELLOW_BG;
+            }
+
+            drawTile(content, frame, fg_color, bg_color);
+        }
+        moveCursorDown(1);
+    }
+    restoreCursorPosition();
+}
+
+
 void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles, std::unordered_set<Position> *visable_tiles) {
     moveCursorUp(field_height_);
 

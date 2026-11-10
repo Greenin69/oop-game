@@ -21,6 +21,7 @@ enum class Key {
     upgrade_skill3,
     upgrade_skill4,
 
+    view,
     cancel,
     select,
     turn_end

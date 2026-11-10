@@ -26,6 +26,8 @@ public:
     ~OutputSys();
 
     void drawFieldNormal(std::unordered_set<Position> *visable_tiles);
+void drawFieldHighlight(std::unordered_set<Position> *visable_tiles, bool enemies, bool impassables, bool statuses);
+
     void drawFieldMovement(std::unordered_map<Position, int> *highlighted_tiles, std::unordered_set<Position> *visable_tiles);
     void drawFieldAttack(std::unordered_set<Position> *highlighted_tiles, std::unordered_set<Position> *visable_tiles);
 void drawFieldSelfHeal(Robot *selected_robot, std::unordered_set<Position> *visable_tiles);
