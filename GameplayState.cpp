@@ -6,33 +6,49 @@
 void handleSkillInput(GameCycle *context, Key key, Robot *selected_robot) {
     switch (key) {
         case Key::skill1:
-            context->changeToSkillState(selected_robot->skills_[RB_SKILL_1]);
-            return;
+            if (selected_robot->skills_[RB_SKILL_1]) {
+                context->changeToSkillState(selected_robot->skills_[RB_SKILL_1]);
+                return;
+            }
             break;
         case Key::skill2:
-            context->changeToSkillState(selected_robot->skills_[RB_SKILL_2]);
-            return;
+            if (selected_robot->skills_[RB_SKILL_2]) {
+                context->changeToSkillState(selected_robot->skills_[RB_SKILL_2]);
+                return;
+            }
             break;
         case Key::skill3:
-            context->changeToSkillState(selected_robot->skills_[RB_SKILL_3]);
-            return;
+            if (selected_robot->skills_[RB_SKILL_3]) {
+                context->changeToSkillState(selected_robot->skills_[RB_SKILL_3]);
+                return;
+            }
             break;
         case Key::skill4:
-            context->changeToSkillState(selected_robot->skills_[RB_SKILL_4]);
-            return;
+            if (selected_robot->skills_[RB_SKILL_4]) {
+                context->changeToSkillState(selected_robot->skills_[RB_SKILL_4]);
+                return;
+            }
             break;
 
         case Key::upgrade_skill1:
-            selected_robot->skills_[RB_SKILL_1]->upgrade();
+            if (selected_robot->skills_[RB_SKILL_1]) {
+                selected_robot->skills_[RB_SKILL_1]->upgrade();
+            }
             break;
         case Key::upgrade_skill2:
-            selected_robot->skills_[RB_SKILL_2]->upgrade();
+            if (selected_robot->skills_[RB_SKILL_2]) {
+                selected_robot->skills_[RB_SKILL_2]->upgrade();
+            }
             break;
         case Key::upgrade_skill3:
-            selected_robot->skills_[RB_SKILL_3]->upgrade();
+            if (selected_robot->skills_[RB_SKILL_3]) {
+                selected_robot->skills_[RB_SKILL_3]->upgrade();
+            }
             break;
         case Key::upgrade_skill4:
-            selected_robot->skills_[RB_SKILL_4]->upgrade();
+            if (selected_robot->skills_[RB_SKILL_4]) {
+                selected_robot->skills_[RB_SKILL_4]->upgrade();
+            }
             break;
     }
 }
