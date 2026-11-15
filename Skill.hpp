@@ -35,6 +35,8 @@ enum class SkillId {
 
 class Skill {
 public:
+    virtual ~Skill() {}
+
     virtual SkillId getId() const = 0;
     virtual Robot * getCaster() = 0;
     virtual int getSkillCost() = 0;
@@ -112,7 +114,7 @@ public:
     int getSkillCost() override;
     int getLevel() override;
 
-    void linkField(Field *field) override {}
+    void linkField([[maybe_unused]] Field *field) override {}
     void upgrade() override;
     void use();
 };

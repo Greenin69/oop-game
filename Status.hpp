@@ -64,9 +64,12 @@ public:
     void apply(Robot *target) override;
     void remove() override;
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wreturn-type"
     int getDuration() override {}
-    void decreaseDuration(int n) override {}
-    void increaseDuration(int n) override {}
+#pragma GCC diagnostic pop
+    void decreaseDuration([[maybe_unused]] int n) override {}
+    void increaseDuration([[maybe_unused]] int n) override {}
 
     void endTurnAction() override {}
 };
@@ -111,9 +114,12 @@ public:
     void apply(Robot *target) override;
     void remove() override;
 
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wreturn-type"
     int getDuration() override {}
-    void decreaseDuration(int n) override {}
-    void increaseDuration(int n) override {}
+#pragma GCC diagnostic pop
+    void decreaseDuration([[maybe_unused]] int n) override {}
+    void increaseDuration([[maybe_unused]] int n) override {}
 
     void endTurnAction() override {}
 
