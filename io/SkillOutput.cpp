@@ -10,7 +10,8 @@ SkillOutput::SkillOutput(Field *field, Cursor *cursor): OutputSys::OutputSys(fie
     for (int i = 0; i < 3; i++) {
         std::cout << '\n';
     }
-    restoreCursorPosition();
+    moveCursorUp(3);
+    saveCursorPosition();
 }
 
 
