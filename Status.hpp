@@ -32,7 +32,7 @@ public:
 
 class Slowdown: public Status {
 private:
-    StatusId id_;
+    const StatusId id_;
     Robot *owner_;
 
     int duration_;
@@ -54,7 +54,7 @@ public:
 
 class Overload: public Status {
 private:
-    StatusId id_;
+    const StatusId id_;
     Robot *owner_;
 
 public:
@@ -77,7 +77,7 @@ public:
 
 class Burn: public Status {
 private:
-    StatusId id_;
+    const StatusId id_;
     Robot *owner_;
 
     int duration_;
@@ -102,7 +102,7 @@ public:
 
 class Shield: public Status {
 private:
-    StatusId id_;
+    const StatusId id_;
     Robot *owner_;
 
     int hp_;
