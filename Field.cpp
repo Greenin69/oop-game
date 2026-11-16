@@ -126,9 +126,18 @@ void Field::robotHeal(Robot *healer, Robot *patient) {
 
 
 void Field::restoreRobotsAP() {
+    std::vector <Robot*> to_remove;
+
     for (auto iter = robots_on_field_.begin(); iter != robots_on_field_.end(); iter++) {
         Robot *robot = iter->first;
         robot->endTurn();
+        if (robot->isDead()) {
+            to_remove.push_back(robot);
+        }
+    }
+
+    for (size_t i = 0; i < to_remove.size(); i++) {
+        removeRobot(to_remove[i]);
     }
 }
 
