@@ -8,7 +8,7 @@ Robot::Robot(Affiliation affiliation, int level): affiliation_(affiliation), lev
     for (int i = 0; i < level_ - 1; i++) {
         next_lvl_exp_ *= RB_LVLUP_BONUS;
     }
-    skill_points_ = 1;
+    skill_points_ = RB_DEFAULT_SP;
 
     max_hp_ = RB_DEFAULT_HP;
     for (int i = 0; i < level_ - 1; i++) {

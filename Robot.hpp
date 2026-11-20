@@ -17,6 +17,7 @@
 
 #define RB_EXP_ON_DEATH 50
 #define RB_LVLUP_BONUS 1.2
+#define RB_DEFAULT_SP 1
 
 #define RB_SKILL_1 0
 #define RB_SKILL_2 1
