@@ -8,24 +8,23 @@ Robot::Robot(Affiliation affiliation, int level): affiliation_(affiliation), lev
     for (int i = 0; i < level_ - 1; i++) {
         next_lvl_exp_ *= RB_LVLUP_BONUS;
     }
+
     skill_points_ = RB_DEFAULT_SP;
 
     max_hp_ = RB_DEFAULT_HP;
-    for (int i = 0; i < level_ - 1; i++) {
-        max_hp_ *= RB_LVLUP_BONUS;
-    }
     cur_hp_ = max_hp_;
 
     max_ap_ = RB_DEFAULT_AP;
     cur_ap_ = max_ap_;
 
     damage_ = RB_DEFAULT_DAMAGE;
-    for (int i = 0; i < level_ - 1; i++) {
-        damage_ *= RB_LVLUP_BONUS;
-    }
 
     attack_range_ = RB_DEFAULT_ATTACK_RANGE;
     visual_range_ = RB_DEFAULT_VISUAL_RANGE;
+
+    for (int i = 0; i < level_ - 1; i++) {
+        improveStats();
+    }
 
     if (affiliation_ == Affiliation::player) {
         skills_[RB_SKILL_1] = new AOEHit(this);
@@ -128,17 +127,22 @@ void Robot::recieveEXP(int exp) {
     }
 }
 
-void Robot::lvlUp() {
-    exp_ -= next_lvl_exp_;
-    level_++;
-    next_lvl_exp_ *= RB_LVLUP_BONUS;
-    skill_points_++;
-
+void Robot::improveStats() {
     float hp_percent = (float)cur_hp_ / max_hp_;
     max_hp_ *= RB_LVLUP_BONUS;
     cur_hp_ = max_hp_ * hp_percent;
 
     damage_ *= RB_LVLUP_BONUS;
+
+    skill_points_++;
+}
+
+void Robot::lvlUp() {
+    exp_ -= next_lvl_exp_;
+    level_++;
+    next_lvl_exp_ *= RB_LVLUP_BONUS;
+
+    improveStats();
 }
 
 

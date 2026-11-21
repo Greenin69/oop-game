@@ -87,6 +87,7 @@ public:
 
     void giveEXP(Robot *reciever);
     void recieveEXP(int exp);
+    void improveStats();
     void lvlUp();
 
     bool isDead();

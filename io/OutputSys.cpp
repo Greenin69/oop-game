@@ -221,8 +221,8 @@ void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles,
                             fg_color = selected_tile ? TC_DEFAULT_FG : TC_GREEN_FG;
                         }
                         else {
-                            bg_color = TC_RED_BG;
-                            fg_color = TC_GREEN_FG;
+                            bg_color = selected_tile ? TC_RED_BG : TC_DEFAULT_BG;
+                            fg_color = selected_tile ? TC_GREEN_FG : TC_GREEN_FG;
                         }
                         break;
                 }
