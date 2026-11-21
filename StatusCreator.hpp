@@ -1,6 +1,7 @@
 #ifndef STATUSCREATOR_HOG
 #define STATUSCREATOR_HOG
 
+#include <random>
 #include "Status.hpp"
 
 class StatusCreator {
@@ -11,7 +12,7 @@ private:
 public:
     StatusCreator(StatusId id, int val = 0): id_(id), value_(val);
 
-    operator() () {
+    Status * operator() () {
         switch (id) {
             case StatusId::slowdown:
                 return new Slowdown();
