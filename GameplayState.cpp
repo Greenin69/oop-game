@@ -352,7 +352,7 @@ void AOEHitState::onEnter() {
     for (size_t i = 0; i < selected_robot_->skills_.size(); i++) {
         if (selected_robot_->skills_[i]->getId() == SkillId::aoe_hit) {
             skill_num_ = i;
-            skill_ = static_cast<AOEHit*>(selected_robot_->skills_[skill_num_]);
+            skill_ = selected_robot_->skills_[skill_num_];
             break;
         }
     }
@@ -380,7 +380,7 @@ void AOEHitState::handleInput(Key key) {
         case Key::select: {
             Position cursor_pos = context_->cursor_->getPosition();
             if (available_tiles_->contains(cursor_pos)) {
-                skill_->use(available_tiles_);
+                skill_->use(nullptr);
                 context_->changeState(new NormalState(context_));
                 return;
             }
@@ -428,7 +428,7 @@ void FarHitState::onEnter() {
     for (size_t i = 0; i < selected_robot_->skills_.size(); i++) {
         if (selected_robot_->skills_[i]->getId() == SkillId::far_hit) {
             skill_num_ = i;
-            skill_ = static_cast<FarHit*>(selected_robot_->skills_[skill_num_]);
+            skill_ = selected_robot_->skills_[skill_num_];
             break;
         }
     }
@@ -460,7 +460,9 @@ void FarHitState::handleInput(Key key) {
             }
             Robot *robot = context_->field_->getTile(cursor_pos)->getStandingRobot();
             if (robot && robot->getAffiliation() == Affiliation::enemy) {
-                skill_->use(robot);
+                SkillTarget st;
+                st.robot = {robot};
+                skill_->use(&st);
                 context_->changeState(new NormalState(context_));
                 return;
             }
@@ -504,7 +506,7 @@ void SelfHealState::onEnter() {
     for (size_t i = 0; i < selected_robot_->skills_.size(); i++) {
         if (selected_robot_->skills_[i]->getId() == SkillId::self_heal) {
             skill_num_ = i;
-            skill_ = static_cast<SelfHeal*>(selected_robot_->skills_[skill_num_]);
+            skill_ = selected_robot_->skills_[skill_num_];
             break;
         }
     }
@@ -527,7 +529,7 @@ void SelfHealState::handleInput(Key key) {
             Position cursor_pos = context_->cursor_->getPosition();
             Robot *robot = context_->field_->getTile(cursor_pos)->getStandingRobot();
             if (robot && robot == selected_robot_) {
-                skill_->use();
+                skill_->use(nullptr);
                 context_->changeState(new NormalState(context_));
                 return;
             }
@@ -575,7 +577,7 @@ void TeleportationState::onEnter() {
     for (size_t i = 0; i < selected_robot_->skills_.size(); i++) {
         if (selected_robot_->skills_[i]->getId() == SkillId::teleportation) {
             skill_num_ = i;
-            skill_ = static_cast<Teleportation*>(selected_robot_->skills_[skill_num_]);
+            skill_ = selected_robot_->skills_[skill_num_];
             break;
         }
     }
@@ -602,7 +604,9 @@ void TeleportationState::handleInput(Key key) {
         case Key::select: {
             Position cursor_pos = context_->cursor_->getPosition();
             if (available_tiles_->contains(cursor_pos)) {
-                skill_->use(cursor_pos);
+                SkillTarget st;
+                st.pos = {cursor_pos};
+                skill_->use(&st);
                 context_->changeState(new NormalState(context_));
                 return;
             }

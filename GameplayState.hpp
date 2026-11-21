@@ -93,7 +93,7 @@ public:
 class AOEHitState: public GameplayState {
 private:
     Robot *selected_robot_;
-    AOEHit *skill_;
+    Skill *skill_;
     int skill_num_;
     std::unordered_set<Position> *available_tiles_;
 
@@ -111,7 +111,7 @@ public:
 class FarHitState: public GameplayState {
 private:
     Robot *selected_robot_;
-    FarHit *skill_;
+    Skill *skill_;
     int skill_num_;
     std::unordered_set<Position> *available_tiles_;
 
@@ -129,7 +129,7 @@ public:
 class SelfHealState: public GameplayState {
 private:
     Robot *selected_robot_;
-    SelfHeal *skill_;
+    Skill *skill_;
     int skill_num_;
 
 public:
@@ -146,7 +146,7 @@ public:
 class TeleportationState: public GameplayState {
 private:
     Robot *selected_robot_;
-    Teleportation *skill_;
+    Skill *skill_;
     int skill_num_;
     std::unordered_set<Position> *available_tiles_;
 

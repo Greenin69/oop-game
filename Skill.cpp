@@ -49,7 +49,7 @@ void AOEHit::upgrade() {
     caster_->spendSkillPoint();
 }
 
-void AOEHit::use(std::unordered_set<Position> *attack_tiles) {
+void AOEHit::use(SkillTarget *target) {
     if (caster_->getAvailableAP() < skill_cost_) {
         return;
     }
@@ -58,6 +58,9 @@ void AOEHit::use(std::unordered_set<Position> *attack_tiles) {
         caster_->spendAP(skill_cost_);
         return;
     }
+
+    std::unordered_set<Position> *attack_tiles;
+    attack_tiles = field_->findAllTilesInRange(field_->getRobotPosition(caster_), getRange());
 
     for (auto it = attack_tiles->begin(); it != attack_tiles->end(); it++) {
         Robot *target = field_->getTile(*it)->getStandingRobot();
@@ -125,7 +128,7 @@ void FarHit::upgrade() {
     caster_->spendSkillPoint();
 }
 
-void FarHit::use(Robot *target) {
+void FarHit::use(SkillTarget *target) {
     if (!target) return;
     if (caster_->getAvailableAP() < skill_cost_) {
         return;
@@ -137,12 +140,12 @@ void FarHit::use(Robot *target) {
     }
 
     int res_damage = caster_->getDamage() * damage_mult_;
-    target->recieveDamage(res_damage);
-    target->applyStatus(new Burn(2));
+    target->robot->recieveDamage(res_damage);
+    target->robot->applyStatus(new Burn(2));
 
-    if (target->isDead()) {
-        target->giveEXP(caster_);
-        field_->removeRobot(target);
+    if (target->robot->isDead()) {
+        target->robot->giveEXP(caster_);
+        field_->removeRobot(target->robot);
     }
 
     caster_->spendAP(skill_cost_);
@@ -173,6 +176,10 @@ int SelfHeal::getLevel() {
     return level_;
 }
 
+int SelfHeal::getRange() {
+    return 0;
+}
+
 void SelfHeal::upgrade() {
     if (caster_->getSkillPoints() == 0) {
         return;
@@ -189,7 +196,7 @@ void SelfHeal::upgrade() {
     caster_->spendSkillPoint();
 }
 
-void SelfHeal::use() {
+void SelfHeal::use(SkillTarget *target) {
     if (caster_->getAvailableAP() < skill_cost_) {
         return;
     }
@@ -258,7 +265,8 @@ void Teleportation::upgrade() {
     caster_->spendSkillPoint();
 }
 
-void Teleportation::use(Position target_pos) {
+void Teleportation::use(SkillTarget *target) {
+    if (!target) return;
     if (caster_->getAvailableAP() < skill_cost_) {
         return;
     }
@@ -268,5 +276,5 @@ void Teleportation::use(Position target_pos) {
         return;
     }
 
-    field_->moveRobot(caster_, target_pos, skill_cost_);
+    field_->moveRobot(caster_, target->pos, skill_cost_);
 }

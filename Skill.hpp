@@ -32,6 +32,11 @@ enum class SkillId {
     teleportation
 };
 
+union SkillTarget {
+    Robot *robot;
+    Position pos;
+};
+
 
 class Skill {
 public:
@@ -41,9 +46,11 @@ public:
     virtual Robot * getCaster() = 0;
     virtual int getSkillCost() = 0;
     virtual int getLevel() = 0;
+    virtual int getRange() = 0;
 
     virtual void linkField(Field *field) = 0;
     virtual void upgrade() = 0;
+    virtual void use(SkillTarget *target) = 0;
 };
 
 
@@ -63,12 +70,11 @@ public:
     Robot * getCaster() override;
     int getSkillCost() override;
     int getLevel() override;
-
-    int getRange();
+    int getRange() override;
 
     void linkField(Field *field) override;
     void upgrade() override;
-    void use(std::unordered_set<Position> *attack_tiles);
+    void use([[maybe_unused]] SkillTarget *target) override;
 };
 
 
@@ -89,12 +95,11 @@ public:
     Robot * getCaster() override;
     int getSkillCost() override;
     int getLevel() override;
-
-    int getRange();
+    int getRange() override;
 
     void linkField(Field *field) override;
     void upgrade() override;
-    void use(Robot *target);
+    void use(SkillTarget *target) override;
 };
 
 
@@ -113,10 +118,11 @@ public:
     Robot * getCaster() override;
     int getSkillCost() override;
     int getLevel() override;
+    int getRange() override;
 
     void linkField([[maybe_unused]] Field *field) override {}
     void upgrade() override;
-    void use();
+    void use([[maybe_unused]] SkillTarget *target) override;
 };
 
 
@@ -136,12 +142,11 @@ public:
     Robot * getCaster() override;
     int getSkillCost() override;
     int getLevel() override;
-
-    int getRange();
+    int getRange() override;
 
     void linkField(Field *field) override;
     void upgrade() override;
-    void use(Position target_pos);
+    void use(SkillTarget *target) override;
 };
 
 #endif
