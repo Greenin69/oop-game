@@ -282,5 +282,5 @@ void Teleportation::use(SkillTarget *target) {
         return;
     }
 
-    field_->moveRobot(caster_, target->pos, skill_cost_);
+    field_->moveRobot(caster_, target->pos, skill_cost_, true);
 }

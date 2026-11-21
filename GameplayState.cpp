@@ -404,7 +404,7 @@ void AOEHitState::handleInput(Key key) {
 void AOEHitState::draw() {
     std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
 
-    context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles);
+    context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles, false);
     context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
     context_->io_->skill_out_->printSkills(selected_robot_, skill_num_);
 
@@ -486,7 +486,7 @@ void FarHitState::handleInput(Key key) {
 void FarHitState::draw() {
     std::unordered_set<Position> *visable_tiles = context_->field_->findAllVisableTiles();
 
-    context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles);
+    context_->io_->output_->drawFieldAttack(available_tiles_, visable_tiles, false);
     context_->io_->info_out_->printTileInfo(context_->cursor_->getPosition(), visable_tiles);
     context_->io_->skill_out_->printSkills(selected_robot_, skill_num_);
 

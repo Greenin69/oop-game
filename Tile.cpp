@@ -27,5 +27,6 @@ void Tile::setStandingRobot(Robot *robot) {
 
 
 void Tile::addStatus(StatusId id) {
+    if (statuses_.size() >= 2) return;
     statuses_.push_back(StatusCreator(id));
 }

@@ -33,7 +33,7 @@ public:
     void removeRobot(Robot *robot);
 
     Position getRobotPosition(Robot *robot);
-    void moveRobot(Robot *robot, Position to, int move_cost);
+    void moveRobot(Robot *robot, Position to, int move_cost, bool teleportation = false);
 
     void robotAttack(Robot *attacker, Robot *victim);
     void robotHeal(Robot *healer, Robot *patient);

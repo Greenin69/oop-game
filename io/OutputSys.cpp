@@ -178,7 +178,7 @@ void OutputSys::drawFieldMovement(std::unordered_map<Position, int> *highlighted
 }
 
 
-void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles, std::unordered_set<Position> *visable_tiles) {
+void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles, std::unordered_set<Position> *visable_tiles, bool highlight_allies) {
     moveCursorUp(field_height_);
 
     for (int y = 0; y < field_height_; y++) {
@@ -216,8 +216,14 @@ void OutputSys::drawFieldAttack(std::unordered_set<Position> *highlighted_tiles,
                         fg_color = selected_tile ? TC_DEFAULT_FG : TC_RED_FG;
                         break;
                     case Affiliation::ally:
-                        bg_color = selected_tile ? TC_GREEN_BG : TC_DEFAULT_BG;
-                        fg_color = selected_tile ? TC_DEFAULT_FG : TC_GREEN_FG;
+                        if (highlight_allies) {
+                            bg_color = selected_tile ? TC_GREEN_BG : TC_DEFAULT_BG;
+                            fg_color = selected_tile ? TC_DEFAULT_FG : TC_GREEN_FG;
+                        }
+                        else {
+                            bg_color = TC_RED_BG;
+                            fg_color = TC_GREEN_FG;
+                        }
                         break;
                 }
             }
