@@ -114,7 +114,7 @@ void OutputSys::drawFieldHighlight(std::unordered_set<Position> *visable_tiles,
                 }
             }
 
-            if (statuses && tile->getStatusId() != StatusId::none) {
+            if (statuses && tile->statuses_.size() > 0) {
                 bg_color = TC_YELLOW_BG;
             }
 

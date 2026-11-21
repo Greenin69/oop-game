@@ -3,15 +3,16 @@
 
 #include "Robot.hpp"
 #include "Status.hpp"
+#include "StatusCreator.hpp"
 
 class Tile {
 private:
     int ap_cost_;
     Robot *standing_robot_;
-    StatusId status_;
-
 
 public:
+    std::vector<StatusCreator> statuses_;
+
     Tile(int ap_cost = 1);
 
     int getAPCost();
@@ -20,8 +21,6 @@ public:
     Robot * getStandingRobot();
     void setStandingRobot(Robot *robot);
 
-    StatusId getStatusId();
-    void setStatusId(StatusId id);
-    Status * getStatus();
+    void addStatus(StatusId id);
 };
 #endif

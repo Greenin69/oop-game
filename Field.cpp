@@ -97,9 +97,8 @@ void Field::moveRobot(Robot *robot, Position to, int move_cost) {
 
         robots_on_field_[robot] = to;
 
-        Status *status = to_tile->getStatus();
-        if (status) {
-            robot->applyStatus(status);
+        for (size_t i = 0; i < to_tile->statuses_.size(); i++) {
+            robot->applyStatus(to_tile->statuses_[i]());
         }
 
         robot->spendAP(move_cost);

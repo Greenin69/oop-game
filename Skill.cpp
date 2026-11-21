@@ -66,7 +66,9 @@ void AOEHit::use(SkillTarget *target) {
         Robot *target = field_->getTile(*it)->getStandingRobot();
         if (target && target->getAffiliation() == Affiliation::enemy) {
             target->recieveDamage(caster_->getDamage());
-            target->applyStatus(new Overload);
+
+            StatusCreator ol(StatusId::overload);
+            target->applyStatus(ol());
 
             if (target->isDead()) {
                 target->giveEXP(caster_);
@@ -76,6 +78,7 @@ void AOEHit::use(SkillTarget *target) {
     }
 
     caster_->spendAP(skill_cost_);
+    delete attack_tiles;
 }
 
 
@@ -141,7 +144,9 @@ void FarHit::use(SkillTarget *target) {
 
     int res_damage = caster_->getDamage() * damage_mult_;
     target->robot->recieveDamage(res_damage);
-    target->robot->applyStatus(new Burn(2));
+
+    StatusCreator burn(StatusId::burn);
+    target->robot->applyStatus(burn());
 
     if (target->robot->isDead()) {
         target->robot->giveEXP(caster_);
@@ -211,7 +216,8 @@ void SelfHeal::use(SkillTarget *target) {
 
     caster_->recieveHeal(res_heal);
     if (overheal > 0) {
-        caster_->applyStatus(new Shield(overheal));
+        StatusCreator shield(StatusId::shield, overheal);
+        caster_->applyStatus(shield());
     }
     caster_->spendAP(skill_cost_);
 }

@@ -14,6 +14,7 @@ enum class StatusId {
     shield
 };
 
+
 class Status {
 public:
     virtual ~Status() {};

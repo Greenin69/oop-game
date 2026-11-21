@@ -10,10 +10,17 @@ private:
     int value_;
 
 public:
-    StatusCreator(StatusId id, int val = 0): id_(id), value_(val);
+    StatusCreator(StatusId id, int val = 0): id_(id), value_(val) {}
+
+    StatusId getStatusId() {
+        return id_;
+    }
 
     Status * operator() () {
-        switch (id) {
+        switch (id_) {
+            case StatusId::none:
+                return nullptr;
+                break;
             case StatusId::slowdown:
                 return new Slowdown();
                 break;
@@ -23,7 +30,7 @@ public:
             case StatusId::burn: {
                 if (!value_) {
                     std::random_device rd;
-                    std::mt19937 rng(rd())
+                    std::mt19937 rng(rd());
                     std::uniform_int_distribution<std::mt19937::result_type> dist(1, 3);
 
                     return new Burn(dist(rng));
@@ -35,7 +42,7 @@ public:
             case StatusId::shield: {
                 if (!value_) {
                     std::random_device rd;
-                    std::mt19937 rng(rd())
+                    std::mt19937 rng(rd());
                     std::uniform_int_distribution<std::mt19937::result_type> dist(1, 10);
 
                     return new Shield(dist(rng));
@@ -45,6 +52,7 @@ public:
                 break;
             }
         }
+        return nullptr;
     }
 };
 

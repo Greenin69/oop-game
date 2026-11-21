@@ -38,21 +38,25 @@ void InfoOutput::printTileInfo(Position pos, std::unordered_set<Position> *visab
     }
     takeNextLine();
 
-    switch (tile->getStatusId()) {
-        case StatusId::none:
-            break;
-        case StatusId::slowdown:
-            std::cout << "Status: Slowdown";
-            break;
-        case StatusId::overload:
-            std::cout << "Status: Overload";
-            break;
-        case StatusId::burn:
-            std::cout << "Status: Burn";
-            break;
-        case StatusId::shield:
-            std::cout << "Status: Shield";
-            break;
+    for (size_t i = 0; i < tile->statuses_.size(); i++) {
+        switch (tile->statuses_[i].getStatusId()) {
+            case StatusId::none:
+                break;
+            case StatusId::slowdown:
+                std::cout << "Status: Slowdown";
+                break;
+            case StatusId::overload:
+                std::cout << "Status: Overload";
+                break;
+            case StatusId::burn:
+                std::cout << "Status: Burn";
+                break;
+            case StatusId::shield:
+                std::cout << "Status: Shield";
+                break;
+        }
+
+        takeNextLine();
     }
 
     restoreCursorPosition();
@@ -177,21 +181,25 @@ void InfoOutput::printMoveTileInfo(std::unordered_map<Position, int> *highlighte
     }
     takeNextLine();
 
-    switch (tile->getStatusId()) {
-        case StatusId::none:
-            break;
-        case StatusId::slowdown:
-            std::cout << "Status: Slowdown";
-            break;
-        case StatusId::overload:
-            std::cout << "Status: Overload";
-            break;
-        case StatusId::burn:
-            std::cout << "Status: Burn";
-            break;
-        case StatusId::shield:
-            std::cout << "Status: Shield";
-            break;
+    for (size_t i = 0; i < tile->statuses_.size(); i++) {
+        switch (tile->statuses_[i].getStatusId()) {
+            case StatusId::none:
+                break;
+            case StatusId::slowdown:
+                std::cout << "Status: Slowdown";
+                break;
+            case StatusId::overload:
+                std::cout << "Status: Overload";
+                break;
+            case StatusId::burn:
+                std::cout << "Status: Burn";
+                break;
+            case StatusId::shield:
+                std::cout << "Status: Shield";
+                break;
+        }
+
+        takeNextLine();
     }
 
     restoreCursorPosition();

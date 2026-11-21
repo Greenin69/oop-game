@@ -16,8 +16,15 @@ int main() {
         }
         else {
             for (int y = 5; y < 10; y++) {
+                if (y == 7) continue;
                 level_field->getTile(Position{x, y})->setAPCost(4);
-                level_field->getTile(Position{x, y})->setStatusId(StatusId::slowdown);
+                level_field->getTile(Position{x, y})->addStatus(StatusId::slowdown);
+                if (y < 7) {
+                    level_field->getTile(Position{x, y})->addStatus(StatusId::burn);
+                }
+                if (y > 7) {
+                    level_field->getTile(Position{x, y})->addStatus(StatusId::overload);
+                }
             }
         }
         level_field->getTile(Position{x, 7})->setAPCost(0);
@@ -48,13 +55,13 @@ int main() {
     }
 
     for (int x = 0; x < 20; x++) {
-        level_field->getTile(Position{x, 0})->setStatusId(StatusId::overload);
-        level_field->getTile(Position{x, 14})->setStatusId(StatusId::burn);
+        level_field->getTile(Position{x, 0})->addStatus(StatusId::overload);
+        level_field->getTile(Position{x, 14})->addStatus(StatusId::burn);
     }
 
     for (int y = 5; y < 10; y++) {
-        level_field->getTile(Position{4, y})->setStatusId(StatusId::shield);
-        level_field->getTile(Position{16, y})->setStatusId(StatusId::shield);
+        level_field->getTile(Position{4, y})->addStatus(StatusId::shield);
+        level_field->getTile(Position{16, y})->addStatus(StatusId::shield);
     }
 
 
