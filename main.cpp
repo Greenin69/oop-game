@@ -6,7 +6,6 @@
 
 int main() {
     Field *level_field = new Field(20, 15);
-    Cursor *level_cursor = new Cursor(level_field->getWidth(), level_field->getHeight());
 
     for (int x = 5; x < 16; x++) {
         if (x % 5 == 0) {
@@ -92,14 +91,13 @@ int main() {
     level_field->spawnRobot(enemy5, Position{19, 7});
 
 
-    GameCycle *level = new GameCycle(level_field, level_cursor);
+    GameCycle *level = new GameCycle(level_field);
 
     level->run();
 
     delete level;
 
     delete level_field;
-    delete level_cursor;
 
     delete player;
 

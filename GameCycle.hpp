@@ -19,7 +19,7 @@ public:
     IOCore *io_;
     RobotControl *rc_;
 
-    GameCycle(Field *field, Cursor *cursor);
+    GameCycle(Field *field);
     ~GameCycle();
 
     void changeState(GameplayState *new_state);

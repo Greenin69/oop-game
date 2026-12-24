@@ -2,7 +2,8 @@
 #include "GameCycle.hpp"
 
 
-GameCycle::GameCycle(Field *field, Cursor *cursor): field_(field), cursor_(cursor){
+GameCycle::GameCycle(Field *field): field_(field) {
+    cursor_ = new Cursor(field_->getWidth(), field_->getHeight());
     io_ = new IOCore(field_, cursor_);
     rc_ = new RobotControl(field_);
     current_state_ = new NormalState(this);
@@ -11,6 +12,7 @@ GameCycle::GameCycle(Field *field, Cursor *cursor): field_(field), cursor_(curso
 
 
 GameCycle::~GameCycle() {
+    delete cursor_;
     delete io_;
     delete rc_;
     delete current_state_;
