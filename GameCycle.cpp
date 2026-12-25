@@ -68,10 +68,11 @@ void GameCycle::render() {
 }
 
 
-void GameCycle::run() {
+LevelResult GameCycle::run() {
     render();
     io_->output_->updateTurnCounter(turn_);
 
+    LevelResult result = LevelResult::quit;
     bool victory = false;
     bool game_running = true;
     while (game_running) {
@@ -109,14 +110,11 @@ void GameCycle::run() {
         if (endLevelConditions(&victory)) {
             game_running = false;
 
-            if (victory) {
-                std::cout << "Level cleard\n";
-            } else {
-                std::cout << "You've lost\n";
-            }
+            result = victory ? LevelResult::victory : LevelResult::defeat;
         }
-
     }
+
+    return result;
 }
 
 

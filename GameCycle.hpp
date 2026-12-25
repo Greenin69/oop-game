@@ -8,6 +8,13 @@
 #include "RobotControl.hpp"
 
 
+enum class LevelResult {
+    victory,
+    defeat,
+    quit
+};
+
+
 class GameCycle {
 private:
     GameplayState *current_state_;
@@ -28,7 +35,7 @@ public:
 
     void render();
 
-    void run();
+    LevelResult run();
 
     bool endLevelConditions(bool *victory);
     void endTurn();
